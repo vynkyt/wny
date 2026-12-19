@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dhemk8l728khp"]
+
+[ext_resource type="AudioStream" uid="uid://bo0thq0ea4hs7" path="res://16-Bit Beat Em All _Clement Panchout.wav" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://qbkp3cbnp4bg" path="res://conductor.gd" id="2_h2yge"]
+
+[node name="Node2D" type="Node2D" unique_id=1496182369]
+
+[node name="conductor" type="AudioStreamPlayer" parent="." unique_id=192143296]
+stream = ExtResource("1_0xm2m")
+autoplay = true
+script = ExtResource("2_h2yge")
