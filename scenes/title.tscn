@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://dsam48nfesr38"]
+
+[ext_resource type="Script" uid="uid://cu3m4wlhymstf" path="res://scripts/title.gd" id="1_pyl7j"]
+[ext_resource type="Texture2D" uid="uid://bvn2mqbbome3f" path="res://assets/title.png" id="2_b3w7a"]
+[ext_resource type="Texture2D" uid="uid://dj6l7radjq1iq" path="res://assets/label_continue.png" id="3_4rr2b"]
+[ext_resource type="AudioStream" uid="uid://b348ac4d4c6to" path="res://assets/audio/wny_bg.mp3" id="4_yql1r"]
+
+[node name="Title" type="Control" unique_id=1953348359]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -500.0
+offset_top = -250.0
+offset_right = 500.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_pyl7j")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=369154241]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -268.5
+offset_top = -84.5
+offset_right = 268.5
+offset_bottom = 138.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 30
+
+[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer" unique_id=1721031146]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 17
+
+[node name="Title" type="TextureRect" parent="VBoxContainer/CenterContainer" unique_id=309358764]
+layout_mode = 2
+texture = ExtResource("2_b3w7a")
+stretch_mode = 4
+
+[node name="LabelContinue" type="TextureRect" parent="VBoxContainer" unique_id=204393751]
+layout_mode = 2
+texture = ExtResource("3_4rr2b")
+stretch_mode = 3
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=108557195]
+stream = ExtResource("4_yql1r")
+autoplay = true

@@ -1,0 +1,884 @@
+[
+		{
+		  "duration": 1.4979166666666666,
+		  "durationTicks": 719,
+		  "midi": 62,
+		  "name": "D4",
+		  "ticks": 0,
+		  "time": 0,
+		  "velocity": 0.25984251968503935
+		},
+		{
+		  "duration": 1.4979166666666666,
+		  "durationTicks": 719,
+		  "midi": 66,
+		  "name": "F#4",
+		  "ticks": 0,
+		  "time": 0,
+		  "velocity": 0.25984251968503935
+		},
+		{
+		  "duration": 1.4979166666666666,
+		  "durationTicks": 719,
+		  "midi": 71,
+		  "name": "B4",
+		  "ticks": 0,
+		  "time": 0,
+		  "velocity": 0.25984251968503935
+		},
+		{
+		  "duration": 0.49791666666666656,
+		  "durationTicks": 239,
+		  "midi": 62,
+		  "name": "D4",
+		  "ticks": 720,
+		  "time": 1.5,
+		  "velocity": 0.30708661417322836
+		},
+		{
+		  "duration": 1.9979166666666668,
+		  "durationTicks": 959,
+		  "midi": 66,
+		  "name": "F#4",
+		  "ticks": 960,
+		  "time": 2,
+		  "velocity": 0.25984251968503935
+		},
+		{
+		  "duration": 1.9979166666666668,
+		  "durationTicks": 959,
+		  "midi": 71,
+		  "name": "B4",
+		  "ticks": 960,
+		  "time": 2,
+		  "velocity": 0.25984251968503935
+		},
+		{
+		  "duration": 3.997916666666667,
+		  "durationTicks": 1919,
+		  "midi": 62,
+		  "name": "D4",
+		  "ticks": 1920,
+		  "time": 4,
+		  "velocity": 0.25984251968503935
+		},
+		{
+		  "duration": 3.997916666666667,
+		  "durationTicks": 1919,
+		  "midi": 66,
+		  "name": "F#4",
+		  "ticks": 1920,
+		  "time": 4,
+		  "velocity": 0.25984251968503935
+		},
+		{
+		  "duration": 3.997916666666667,
+		  "durationTicks": 1919,
+		  "midi": 71,
+		  "name": "B4",
+		  "ticks": 1920,
+		  "time": 4,
+		  "velocity": 0.25984251968503935
+		},
+		{
+		  "duration": 1.4979166666666668,
+		  "durationTicks": 719,
+		  "midi": 61,
+		  "name": "C#4",
+		  "ticks": 3840,
+		  "time": 8,
+		  "velocity": 0.5039370078740157
+		},
+		{
+		  "duration": 1.4979166666666668,
+		  "durationTicks": 719,
+		  "midi": 65,
+		  "name": "F4",
+		  "ticks": 3840,
+		  "time": 8,
+		  "velocity": 0.5039370078740157
+		},
+		{
+		  "duration": 1.4979166666666668,
+		  "durationTicks": 719,
+		  "midi": 68,
+		  "name": "G#4",
+		  "ticks": 3840,
+		  "time": 8,
+		  "velocity": 0.5039370078740157
+		},
+		{
+		  "duration": 0.4979166666666668,
+		  "durationTicks": 239,
+		  "midi": 61,
+		  "name": "C#4",
+		  "ticks": 4560,
+		  "time": 9.5,
+		  "velocity": 0.5039370078740157
+		},
+		{
+		  "duration": 1.9979166666666668,
+		  "durationTicks": 959,
+		  "midi": 65,
+		  "name": "F4",
+		  "ticks": 4800,
+		  "time": 10,
+		  "velocity": 0.5039370078740157
+		},
+		{
+		  "duration": 1.9979166666666668,
+		  "durationTicks": 959,
+		  "midi": 68,
+		  "name": "G#4",
+		  "ticks": 4800,
+		  "time": 10,
+		  "velocity": 0.5039370078740157
+		},
+		{
+		  "duration": 0.9979166666666668,
+		  "durationTicks": 479,
+		  "midi": 66,
+		  "name": "F#4",
+		  "ticks": 5760,
+		  "time": 12,
+		  "velocity": 0.5039370078740157
+		},
+		{
+		  "duration": 0.4979166666666668,
+		  "durationTicks": 239,
+		  "midi": 69,
+		  "name": "A4",
+		  "ticks": 6240,
+		  "time": 13,
+		  "velocity": 0.5039370078740157
+		},
+		{
+		  "duration": 0.9979166666666668,
+		  "durationTicks": 479,
+		  "midi": 73,
+		  "name": "C#5",
+		  "ticks": 6480,
+		  "time": 13.5,
+		  "velocity": 0.5039370078740157
+		},
+		{
+		  "duration": 0.4979166666666668,
+		  "durationTicks": 239,
+		  "midi": 73,
+		  "name": "C#5",
+		  "ticks": 6960,
+		  "time": 14.5,
+		  "velocity": 0.5039370078740157
+		},
+		{
+		  "duration": 0.4979166666666668,
+		  "durationTicks": 239,
+		  "midi": 74,
+		  "name": "D5",
+		  "ticks": 6960,
+		  "time": 14.5,
+		  "velocity": 0.5039370078740157
+		},
+		{
+		  "duration": 0.9979166666666668,
+		  "durationTicks": 479,
+		  "midi": 69,
+		  "name": "A4",
+		  "ticks": 7200,
+		  "time": 15,
+		  "velocity": 0.5039370078740157
+		},
+		{
+		  "duration": 0.747916666666665,
+		  "durationTicks": 359,
+		  "midi": 69,
+		  "name": "A4",
+		  "ticks": 7680,
+		  "time": 16,
+		  "velocity": 0.5039370078740157
+		},
+		{
+		  "duration": 0.247916666666665,
+		  "durationTicks": 119,
+		  "midi": 73,
+		  "name": "C#5",
+		  "ticks": 8040,
+		  "time": 16.75,
+		  "velocity": 0.5984251968503937
+		},
+		{
+		  "duration": 0.247916666666665,
+		  "durationTicks": 119,
+		  "midi": 76,
+		  "name": "E5",
+		  "ticks": 8160,
+		  "time": 17,
+		  "velocity": 0.5039370078740157
+		},
+		{
+		  "duration": 0.247916666666665,
+		  "durationTicks": 119,
+		  "midi": 78,
+		  "name": "F#5",
+		  "ticks": 8280,
+		  "time": 17.25,
+		  "velocity": 0.5039370078740157
+		},
+		{
+		  "duration": 0.247916666666665,
+		  "durationTicks": 119,
+		  "midi": 74,
+		  "name": "D5",
+		  "ticks": 8400,
+		  "time": 17.5,
+		  "velocity": 0.5039370078740157
+		},
+		{
+		  "duration": 0.247916666666665,
+		  "durationTicks": 119,
+		  "midi": 71,
+		  "name": "B4",
+		  "ticks": 8520,
+		  "time": 17.75,
+		  "velocity": 0.5039370078740157
+		},
+		{
+		  "duration": 1.997916666666665,
+		  "durationTicks": 959,
+		  "midi": 69,
+		  "name": "A4",
+		  "ticks": 8640,
+		  "time": 18,
+		  "velocity": 0.5039370078740157
+		},
+		{
+		  "duration": 0.247916666666665,
+		  "durationTicks": 119,
+		  "midi": 62,
+		  "name": "D4",
+		  "ticks": 11520,
+		  "time": 24,
+		  "velocity": 0.3858267716535433
+		},
+		{
+		  "duration": 0.247916666666665,
+		  "durationTicks": 119,
+		  "midi": 66,
+		  "name": "F#4",
+		  "ticks": 11640,
+		  "time": 24.25,
+		  "velocity": 0.3858267716535433
+		},
+		{
+		  "duration": 0.497916666666665,
+		  "durationTicks": 239,
+		  "midi": 71,
+		  "name": "B4",
+		  "ticks": 11760,
+		  "time": 24.5,
+		  "velocity": 0.4566929133858268
+		},
+		{
+		  "duration": 0.497916666666665,
+		  "durationTicks": 239,
+		  "midi": 76,
+		  "name": "E5",
+		  "ticks": 12000,
+		  "time": 25,
+		  "velocity": 0.3858267716535433
+		},
+		{
+		  "duration": 0.497916666666665,
+		  "durationTicks": 239,
+		  "midi": 74,
+		  "name": "D5",
+		  "ticks": 12240,
+		  "time": 25.5,
+		  "velocity": 0.3858267716535433
+		},
+		{
+		  "duration": 1.997916666666665,
+		  "durationTicks": 959,
+		  "midi": 71,
+		  "name": "B4",
+		  "ticks": 12480,
+		  "time": 26,
+		  "velocity": 0.3858267716535433
+		},
+		{
+		  "duration": 1.997916666666665,
+		  "durationTicks": 959,
+		  "midi": 76,
+		  "name": "E5",
+		  "ticks": 12480,
+		  "time": 26,
+		  "velocity": 0.3858267716535433
+		},
+		{
+		  "duration": 1.997916666666665,
+		  "durationTicks": 959,
+		  "midi": 80,
+		  "name": "G#5",
+		  "ticks": 12480,
+		  "time": 26,
+		  "velocity": 0.3858267716535433
+		},
+		{
+		  "duration": 0.9979166666666686,
+		  "durationTicks": 479,
+		  "midi": 62,
+		  "name": "D4",
+		  "ticks": 15360,
+		  "time": 32,
+		  "velocity": 0.3858267716535433
+		},
+		{
+		  "duration": 0.9979166666666686,
+		  "durationTicks": 479,
+		  "midi": 64,
+		  "name": "E4",
+		  "ticks": 15360,
+		  "time": 32,
+		  "velocity": 0.3858267716535433
+		},
+		{
+		  "duration": 0.9979166666666686,
+		  "durationTicks": 479,
+		  "midi": 62,
+		  "name": "D4",
+		  "ticks": 15840,
+		  "time": 33,
+		  "velocity": 0.4094488188976378
+		},
+		{
+		  "duration": 0.9979166666666686,
+		  "durationTicks": 479,
+		  "midi": 66,
+		  "name": "F#4",
+		  "ticks": 15840,
+		  "time": 33,
+		  "velocity": 0.4094488188976378
+		},
+		{
+		  "duration": 0.9979166666666686,
+		  "durationTicks": 479,
+		  "midi": 66,
+		  "name": "F#4",
+		  "ticks": 16320,
+		  "time": 34,
+		  "velocity": 0.4409448818897638
+		},
+		{
+		  "duration": 0.9979166666666686,
+
+		  "midi": 69,
+		  "name": "A4",
+		  "ticks": 16320,
+		  "time": 34,
+		  "velocity": 0.4409448818897638
+		},
+		{
+		  "duration": 0.9979166666666686,
+		  "durationTicks": 479,
+		  "midi": 69,
+		  "name": "A4",
+		  "ticks": 16800,
+		  "time": 35,
+		  "velocity": 0.47244094488188976
+		},
+		{
+		  "duration": 0.9979166666666686,
+		  "durationTicks": 479,
+		  "midi": 71,
+		  "name": "B4",
+		  "ticks": 16800,
+		  "time": 35,
+		  "velocity": 0.47244094488188976
+		},
+		{
+		  "duration": 3.9979166666666686,
+		  "durationTicks": 1919,
+		  "midi": 59,
+		  "name": "B3",
+		  "ticks": 17280,
+		  "time": 36,
+		  "velocity": 0.5039370078740157
+		},
+		{
+		  "duration": 3.9979166666666686,
+		  "durationTicks": 1919,
+		  "midi": 62,
+		  "name": "D4",
+		  "ticks": 17280,
+		  "time": 36,
+		  "velocity": 0.5039370078740157
+		},
+		{
+		  "duration": 3.9979166666666686,
+		  "durationTicks": 1919,
+		  "midi": 71,
+		  "name": "B4",
+		  "ticks": 17280,
+		  "time": 36,
+		  "velocity": 0.5039370078740157
+		},
+		{
+		  "duration": 3.9979166666666686,
+		  "durationTicks": 1919,
+		  "midi": 74,
+		  "name": "D5",
+		  "ticks": 17280,
+		  "time": 36,
+		  "velocity": 0.5039370078740157
+		},
+		{
+		  "duration": 3.9979166666666686,
+		  "durationTicks": 1919,
+		  "midi": 78,
+		  "name": "F#5",
+		  "ticks": 17280,
+		  "time": 36,
+		  "velocity": 0.5039370078740157
+		},
+		{
+		  "duration": 1.4979166666666686,
+		  "durationTicks": 719,
+		  "midi": 55,
+		  "name": "G3",
+		  "ticks": 23040,
+		  "time": 48,
+		  "velocity": 0.5039370078740157
+		},
+		{
+		  "duration": 1.4979166666666686,
+		  "durationTicks": 719,
+		  "midi": 59,
+		  "name": "B3",
+		  "ticks": 23040,
+		  "time": 48,
+		  "velocity": 0.5039370078740157
+		},
+		{
+		  "duration": 1.4979166666666686,
+		  "durationTicks": 719,
+		  "midi": 64,
+		  "name": "E4",
+		  "ticks": 23040,
+		  "time": 48,
+		  "velocity": 0.5039370078740157
+		},
+		{
+		  "duration": 0.49791666666666856,
+		  "durationTicks": 239,
+		  "midi": 55,
+		  "name": "G3",
+		  "ticks": 23760,
+		  "time": 49.5,
+		  "velocity": 0.5984251968503937
+		},
+		{
+		  "duration": 1.9979166666666686,
+		  "durationTicks": 959,
+		  "midi": 59,
+		  "name": "B3",
+		  "ticks": 24000,
+		  "time": 50,
+		  "velocity": 0.5039370078740157
+		},
+		{
+		  "duration": 1.9979166666666686,
+		  "durationTicks": 959,
+		  "midi": 64,
+		  "name": "E4",
+		  "ticks": 24000,
+		  "time": 50,
+		  "velocity": 0.5039370078740157
+		},
+		{
+		  "duration": 3.9979166666666686,
+		  "durationTicks": 1919,
+		  "midi": 55,
+		  "name": "G3",
+		  "ticks": 24960,
+		  "time": 52,
+		  "velocity": 0.5039370078740157
+		},
+		{
+		  "duration": 3.9979166666666686,
+		  "durationTicks": 1919,
+		  "midi": 59,
+		  "name": "B3",
+		  "ticks": 24960,
+		  "time": 52,
+		  "velocity": 0.5039370078740157
+		},
+		{
+		  "duration": 3.9979166666666686,
+		  "durationTicks": 1919,
+		  "midi": 64,
+		  "name": "E4",
+		  "ticks": 24960,
+		  "time": 52,
+		  "velocity": 0.5039370078740157
+		},
+		{
+		  "duration": 1.4979166666666686,
+		  "durationTicks": 719,
+		  "midi": 54,
+		  "name": "F#3",
+		  "ticks": 26880,
+		  "time": 56,
+		  "velocity": 0.5039370078740157
+		},
+		{
+		  "duration": 1.4979166666666686,
+		  "durationTicks": 719,
+		  "midi": 58,
+		  "name": "A#3",
+		  "ticks": 26880,
+		  "time": 56,
+		  "velocity": 0.5039370078740157
+		},
+		{
+		  "duration": 1.4979166666666686,
+		  "durationTicks": 719,
+		  "midi": 61,
+		  "name": "C#4",
+		  "ticks": 26880,
+		  "time": 56,
+		  "velocity": 0.5039370078740157
+		},
+		{
+		  "duration": 0.49791666666666856,
+		  "durationTicks": 239,
+		  "midi": 54,
+		  "name": "F#3",
+		  "ticks": 27600,
+		  "time": 57.5,
+		  "velocity": 0.5039370078740157
+		},
+		{
+		  "duration": 1.9979166666666686,
+		  "durationTicks": 959,
+		  "midi": 58,
+		  "name": "A#3",
+		  "ticks": 27840,
+		  "time": 58,
+		  "velocity": 0.5039370078740157
+		},
+		{
+		  "duration": 1.9979166666666686,
+		  "durationTicks": 959,
+		  "midi": 61,
+		  "name": "C#4",
+		  "ticks": 27840,
+		  "time": 58,
+		  "velocity": 0.5039370078740157
+		},
+		{
+		  "duration": 0.9979166666666686,
+		  "durationTicks": 479,
+		  "midi": 59,
+		  "name": "B3",
+		  "ticks": 28800,
+		  "time": 60,
+		  "velocity": 0.5039370078740157
+		},
+		{
+		  "duration": 0.49791666666666856,
+		  "durationTicks": 239,
+		  "midi": 62,
+		  "name": "D4",
+		  "ticks": 29280,
+		  "time": 61,
+		  "velocity": 0.5039370078740157
+		},
+		{
+		  "duration": 0.9979166666666686,
+		  "durationTicks": 479,
+		  "midi": 66,
+		  "name": "F#4",
+		  "ticks": 29520,
+		  "time": 61.5,
+		  "velocity": 0.5039370078740157
+		},
+		{
+		  "duration": 0.49791666666666856,
+		  "durationTicks": 239,
+		  "midi": 66,
+		  "name": "F#4",
+		  "ticks": 30000,
+		  "time": 62.5,
+		  "velocity": 0.5039370078740157
+		},
+		{
+		  "duration": 0.49791666666666856,
+		  "durationTicks": 239,
+		  "midi": 67,
+		  "name": "G4",
+		  "ticks": 30000,
+		  "time": 62.5,
+		  "velocity": 0.5039370078740157
+		},
+		{
+		  "duration": 0.9979166666666686,
+		  "durationTicks": 479,
+		  "midi": 62,
+		  "name": "D4",
+		  "ticks": 30240,
+		  "time": 63,
+		  "velocity": 0.5039370078740157
+		},
+		{
+		  "duration": 0.7479166666666686,
+		  "durationTicks": 359,
+		  "midi": 62,
+		  "name": "D4",
+		  "ticks": 30720,
+		  "time": 64,
+		  "velocity": 0.5039370078740157
+		},
+		{
+		  "duration": 0.24791666666666856,
+		  "durationTicks": 119,
+		  "midi": 66,
+		  "name": "F#4",
+		  "ticks": 31080,
+		  "time": 64.75,
+		  "velocity": 0.5984251968503937
+		},
+		{
+		  "duration": 0.24791666666666856,
+		  "durationTicks": 119,
+		  "midi": 69,
+		  "name": "A4",
+		  "ticks": 31200,
+		  "time": 65,
+		  "velocity": 0.5039370078740157
+		},
+		{
+		  "duration": 0.24791666666666856,
+		  "durationTicks": 119,
+		  "midi": 71,
+		  "name": "B4",
+		  "ticks": 31320,
+		  "time": 65.25,
+		  "velocity": 0.5039370078740157
+		},
+		{
+		  "duration": 0.24791666666666856,
+		  "durationTicks": 119,
+		  "midi": 67,
+		  "name": "G4",
+		  "ticks": 31440,
+		  "time": 65.5,
+		  "velocity": 0.5039370078740157
+		},
+		{
+		  "duration": 0.24791666666666856,
+		  "durationTicks": 119,
+		  "midi": 64,
+		  "name": "E4",
+		  "ticks": 31560,
+		  "time": 65.75,
+		  "velocity": 0.5039370078740157
+		},
+		{
+		  "duration": 1.9979166666666686,
+		  "durationTicks": 959,
+		  "midi": 62,
+		  "name": "D4",
+		  "ticks": 31680,
+		  "time": 66,
+		  "velocity": 0.5039370078740157
+		},
+		{
+		  "duration": 0.24791666666666856,
+		  "durationTicks": 119,
+		  "midi": 55,
+		  "name": "G3",
+		  "ticks": 34560,
+		  "time": 72,
+		  "velocity": 0.5039370078740157
+		},
+		{
+		  "duration": 0.24791666666666856,
+		  "durationTicks": 119,
+		  "midi": 59,
+		  "name": "B3",
+		  "ticks": 34680,
+		  "time": 72.25,
+		  "velocity": 0.5039370078740157
+		},
+		{
+		  "duration": 0.49791666666666856,
+		  "durationTicks": 239,
+		  "midi": 64,
+		  "name": "E4",
+		  "ticks": 34800,
+		  "time": 72.5,
+		  "velocity": 0.5984251968503937
+		},
+		{
+		  "duration": 0.49791666666666856,
+		  "durationTicks": 239,
+		  "midi": 69,
+		  "name": "A4",
+		  "ticks": 35040,
+		  "time": 73,
+		  "velocity": 0.5039370078740157
+		},
+		{
+		  "duration": 0.49791666666666856,
+		  "durationTicks": 239,
+		  "midi": 67,
+		  "name": "G4",
+		  "ticks": 35280,
+		  "time": 73.5,
+		  "velocity": 0.5039370078740157
+		},
+		{
+		  "duration": 1.9979166666666686,
+		  "durationTicks": 959,
+		  "midi": 64,
+		  "name": "E4",
+		  "ticks": 35520,
+		  "time": 74,
+		  "velocity": 0.5039370078740157
+		},
+		{
+		  "duration": 1.9979166666666686,
+		  "durationTicks": 959,
+		  "midi": 69,
+		  "name": "A4",
+		  "ticks": 35520,
+		  "time": 74,
+		  "velocity": 0.5039370078740157
+		},
+		{
+		  "duration": 1.9979166666666686,
+		  "durationTicks": 959,
+		  "midi": 73,
+		  "name": "C#5",
+		  "ticks": 35520,
+		  "time": 74,
+		  "velocity": 0.5039370078740157
+		},
+		{
+		  "duration": 0.9979166666666686,
+		  "durationTicks": 479,
+		  "midi": 55,
+		  "name": "G3",
+		  "ticks": 38400,
+		  "time": 80,
+		  "velocity": 0.5039370078740157
+		},
+		{
+		  "duration": 0.9979166666666686,
+		  "durationTicks": 479,
+		  "midi": 57,
+		  "name": "A3",
+		  "ticks": 38400,
+		  "time": 80,
+		  "velocity": 0.5039370078740157
+		},
+		{
+		  "duration": 0.9979166666666686,
+		  "durationTicks": 479,
+		  "midi": 55,
+		  "name": "G3",
+		  "ticks": 38880,
+		  "time": 81,
+		  "velocity": 0.5748031496062992
+		},
+		{
+		  "duration": 0.9979166666666686,
+		  "durationTicks": 479,
+		  "midi": 59,
+		  "name": "B3",
+		  "ticks": 38880,
+		  "time": 81,
+		  "velocity": 0.5748031496062992
+		},
+		{
+		  "duration": 0.9979166666666686,
+		  "durationTicks": 479,
+		  "midi": 59,
+		  "name": "B3",
+		  "ticks": 39360,
+		  "time": 82,
+		  "velocity": 0.6456692913385826
+		},
+		{
+		  "duration": 0.9979166666666686,
+		  "durationTicks": 479,
+		  "midi": 62,
+		  "name": "D4",
+		  "ticks": 39360,
+		  "time": 82,
+		  "velocity": 0.6456692913385826
+		},
+		{
+		  "duration": 0.9979166666666686,
+		  "durationTicks": 479,
+		  "midi": 62,
+		  "name": "D4",
+		  "ticks": 39840,
+		  "time": 83,
+		  "velocity": 0.7165354330708661
+		},
+		{
+		  "duration": 0.9979166666666686,
+		  "durationTicks": 479,
+		  "midi": 64,
+		  "name": "E4",
+		  "ticks": 39840,
+		  "time": 83,
+		  "velocity": 0.7165354330708661
+		},
+		{
+		  "duration": 3.9979166666666686,
+		  "durationTicks": 1919,
+		  "midi": 52,
+		  "name": "E3",
+		  "ticks": 40320,
+		  "time": 84,
+		  "velocity": 0.7559055118110236
+		},
+		{
+		  "duration": 3.9979166666666686,
+		  "durationTicks": 1919,
+		  "midi": 55,
+		  "name": "G3",
+		  "ticks": 40320,
+		  "time": 84,
+		  "velocity": 0.7559055118110236
+		},
+		{
+		  "duration": 3.9979166666666686,
+		  "durationTicks": 1919,
+		  "midi": 64,
+		  "name": "E4",
+		  "ticks": 40320,
+		  "time": 84,
+		  "velocity": 0.7559055118110236
+		},
+		{
+		  "duration": 3.9979166666666686,
+		  "durationTicks": 1919,
+		  "midi": 67,
+		  "name": "G4",
+		  "ticks": 40320,
+		  "time": 84,
+		  "velocity": 0.7559055118110236
+		},
+		{
+		  "duration": 3.9979166666666686,
+		  "durationTicks": 1919,
+		  "midi": 71,
+		  "name": "B4",
+		  "ticks": 40320,
+		  "time": 84,
+		  "velocity": 0.7559055118110236
+		}
+	  ]

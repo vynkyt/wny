@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://cucaqsl4lon1v"]
+
+[ext_resource type="Texture2D" uid="uid://jied47wxsf8a" path="res://assets/label_new_game.png" id="1_u4wd2"]
+[ext_resource type="Script" uid="uid://djupk0s3k67oe" path="res://scripts/home.gd" id="1_w18ys"]
+
+[node name="Home" type="Control" unique_id=707708075]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_w18ys")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=70087379]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -119.0
+offset_top = -18.0
+offset_right = 119.0
+offset_bottom = 18.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Level1" type="TextureButton" parent="MarginContainer" unique_id=718827495]
+layout_mode = 2
+texture_normal = ExtResource("1_u4wd2")
