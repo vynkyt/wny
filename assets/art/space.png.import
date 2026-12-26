@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://jied47wxsf8a"
-path="res://.godot/imported/label_new_game.png-f7516c2d70ca2e77c23945cddc8d43fe.ctex"
+uid="uid://ccn3fdswc8wwy"
+path="res://.godot/imported/space.png-ad3778f784967a862e5c2527972d3d27.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/label_new_game.png"
-dest_files=["res://.godot/imported/label_new_game.png-f7516c2d70ca2e77c23945cddc8d43fe.ctex"]
+source_file="res://assets/art/space.png"
+dest_files=["res://.godot/imported/space.png-ad3778f784967a862e5c2527972d3d27.ctex"]
 
 [params]
 

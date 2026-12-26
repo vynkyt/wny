@@ -4,11 +4,20 @@ var screen_size : Vector2
 var vw : float
 var vh : float
 
+var sensitivity := 1.5
+var cursor_x := 640.0
+var recorded = [[], [], [], [], [], []]
+
 #var notes = [
-#	[{"beat": 2, "type": "normal"}, {"beat": 7, "type": "normal"}],
-#	[{"beat": 3, "type": "normal"}, {"beat": 8, "type": "normal"}],
+#	[{"beat": 2, "type": "normal"}, {"beat": 7, "type": "normal"},
+#	{"beat": 16, "type": "normal"}, {"beat": 17, "type": "normal"}
+#	],
+#	[{"beat": 3, "type": "normal"}, {"beat": 8, "type": "normal"},
+#	{"beat": 20, "type": "normal"}, {"beat": 21, "type": "normal"}],
 #	[{"beat": 4, "type": "normal"}, {"beat": 9, "type": "normal"}],
-#	[{"beat": 5, "type": "normal"}, {"beat": 10, "type": "normal"}]
+#	[{"beat": 5, "type": "normal"}, {"beat": 10, "type": "normal"}],
+#	[],
+#	[]
 #]
 
 var notes = [
@@ -24,7 +33,7 @@ var score := 0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	screen_size = get_viewport_rect().size
 	vw = screen_size.x
 	vh = screen_size.y
@@ -35,7 +44,7 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	queue_redraw()
 
-	for i in 4:
+	for i in 6:
 		var lane = notes[i]
 		while not lane.is_empty():
 			var note = lane[0]
@@ -43,6 +52,7 @@ func _process(_delta: float) -> void:
 				lane.pop_front()
 			else:
 				break
+	_cursor_move()
 
 func _exit_tree() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -58,14 +68,14 @@ func _exit_tree() -> void:
 # ok i can do ok since my horizon is 0 so y/vh is the vertical dist.
 
 func _load_chart():
-	var pf = FileAccess.open('res://charts/pf.json', FileAccess.READ).get_as_text()
-	var data = JSON.parse_string(pf)
+	var chart = FileAccess.open('res://charts/yay.json', FileAccess.READ).get_as_text()
+	var data = JSON.parse_string(chart)
 	for note in data:
-		var lane = int(note["midi"]) % 4
+		var lane = int(note["midi"]) % 6
 
 		notes[lane].append({
-		"beat": note["time"] * $conductor.bpm / 60.0,
-		"duration": note["duration"] * $conductor.bpm / 60.0,
+		"beat": note["time"],
+		#"duration": note["duration"] * $conductor.bpm / 60.0,
 		"midi": note["midi"],
 		"type": "normal"
 	})
@@ -82,52 +92,85 @@ func _pov_x(i: int, y: float):
 # YAY IT WORKS now i need to draw judgement line and make notes follow perspective yikes
 # i wanna search how to change thickness of the lines ok its just the next param
 # OMG IT WORKSSSSSSSS
-
+func _note_y(beat: float) -> float:
+	var ahead = beat - $conductor.beat
+	return -17.0 + 617.0 / maxf(1.0 + ahead * 0.6, 0.25)
+	
 func _draw() -> void:
 	for i in 7:
 		var start = Vector2(_pov_x(i, 50), 50)
 		var end = Vector2(_pov_x(i, 720), 720)
-		draw_line(start, end, Color.WHITE)
+		draw_line(start, end, Color("2e111eff"))
 		#if i < 4:
 		#	var label_pos = Vector2(100 * (i+0.5) + 200, 620 + 30)
 		#	draw_string(ThemeDB.fallback_font, label_pos, str(i+1), HORIZONTAL_ALIGNMENT_CENTER)
 
-	var judge_start = Vector2(_pov_x(0, 600), 600)
-	var judge_end = Vector2(_pov_x(6, 600), 600)
-	draw_line(judge_start, judge_end, Color.WHITE, 2.5)
+	var judge_start = Vector2(_pov_x(0, 585), 585)
+	var judge_end = Vector2(_pov_x(6, 585), 585)
+	draw_line(judge_start, judge_end, Color("2e111eff"), 2.5)
+	var judge_start1 = Vector2(_pov_x(0, 625), 625)
+	var judge_end1 = Vector2(_pov_x(6, 625), 625)
+	draw_line(judge_start1, judge_end1, Color("2e111eff"), 2.5)
 
-	for i in 4:
+	for i in 6:
 		for note in notes[i]:
 			var beat = note["beat"]
-			var y = 600 + 50 * ($conductor.beat - beat)
-			var note_height = 55.0 * (y / vh) * note["duration"]
-			var y_top = y - note_height
+			var y = _note_y(beat - 0.08)
+			#var note_height = 25.0 * (y / vh)
+			var y_top = _note_y(beat + 0.08)
+			if y_top < 50:
+				continue
 			var tleft = Vector2(_pov_x(i, y_top), y_top)
 			var tright = Vector2(_pov_x(i + 1, y_top), y_top)
 			var bleft = Vector2(_pov_x(i, y), y)
 			var bright = Vector2(_pov_x(i + 1, y), y)
 			
-			draw_colored_polygon(PackedVector2Array([tleft, tright, bright, bleft]), Color(1.0, 0.614, 0.818, 0.8))
+			draw_colored_polygon(PackedVector2Array([tleft, tright, bright, bleft]), Color("2e111eff", 0.8))
 			#draw_line(start, end, Color.WHITE, 5)
 	
-	draw_string(ThemeDB.fallback_font, Vector2(60, 60), "Score: " + str(score))
+	draw_string(ThemeDB.fallback_font, Vector2(60, 60), "Score: " + str(score), HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color("2e111eff"))
 
 # i want the notes to be rectangles instead of lines and i tried increasing its width but YIKES
 # anyway i found out abt draw_coloured_polygon() so ima use it
 # ok now i need to change this input from 1234 to cursor+z
+@onready var estrella_cursor: TextureRect = $estrella_cursor
+
+func _cursor_move() -> void:
+	var estrella_mid = estrella_cursor.get_global_rect().size / 2.0
+	#var cursor_x = clampf(get_global_mouse_position().x, _pov_x(0, 510), _pov_x(6, 510))
+	estrella_cursor.global_position = Vector2(cursor_x, 510) - estrella_mid
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion:
+		cursor_x = clampf(cursor_x + event.relative.x * sensitivity, _pov_x(0, 510), _pov_x(6, 510))
+	
 func _unhandled_key_input(event: InputEvent) -> void:
-	if event.is_action_pressed("1"):
-		_handle_lane_press(0)
-	elif event.is_action_pressed("2"):
-		_handle_lane_press(1)
-	elif event.is_action_pressed("3"):
-		_handle_lane_press(2)
-	elif event.is_action_pressed("4"):
-		_handle_lane_press(3)
-	elif event.is_action_pressed("5"):
-		_handle_lane_press(4)
-	elif event.is_action_pressed("6"):
-		_handle_lane_press(5)
+	var center = estrella_cursor.get_global_rect().get_center().x 
+	var _cursor_x = clampf(get_global_mouse_position().x, _pov_x(0, 510), _pov_x(6, 510))
+	if event.is_action_pressed("hit"):
+		for i in 6:
+			if center >= _pov_x(i, 600) and center <= _pov_x(i+1, 600):
+				_handle_lane_press(i)
+	#for i in 6:
+	#	if cursor_x >= _pov_x(i, 600) and cursor_x <= _pov_x(i + 1, 600):
+	#		var beat = snappedf($conductor.beat, 0.5)
+	#		recorded[i].append({"beat": beat, "type": "normal"})
+	#		print("var notes = ", recorded)
+	#		_handle_lane_press(i)
+	
+	#if event.is_action_pressed("1"):
+	#	_handle_lane_press(0)
+	#elif event.is_action_pressed("2"):
+	#	_handle_lane_press(1)
+	#elif event.is_action_pressed("3"):
+	#	_handle_lane_press(2)
+	#elif event.is_action_pressed("4"):
+	#	_handle_lane_press(3)
+	#elif event.is_action_pressed("5"):
+	#	_handle_lane_press(4)
+	#elif event.is_action_pressed("6"):
+	#	_handle_lane_press(5)
+@onready var hit: AudioStreamPlayer = $hit
 
 func _handle_lane_press(lane: int) -> void:
 	var lane_notes = notes[lane]
@@ -135,9 +178,11 @@ func _handle_lane_press(lane: int) -> void:
 		return
 	var note = lane_notes[0]
 	var beat = note["beat"]
-	if abs($conductor.beat - beat) <= 0.5:
+	if abs($conductor.beat - beat) <= 0.8:
 		lane_notes.pop_front()
+		$hit.play()
 		score += 1
+		
 		
 
 	

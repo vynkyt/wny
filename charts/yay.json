@@ -1,0 +1,848 @@
+[
+		{
+		  "duration": 3,
+		  "durationTicks": 5760,
+		  "midi": 67,
+		  "name": "G4",
+		  "ticks": 7680,
+		  "time": 4,
+		  "velocity": 0.8740157480314961
+		},
+		{
+		  "duration": 0.5,
+		  "durationTicks": 960,
+		  "midi": 67,
+		  "name": "G4",
+		  "ticks": 13440,
+		  "time": 7,
+		  "velocity": 0.889763779527559
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 67,
+		  "name": "G4",
+		  "ticks": 14880,
+		  "time": 7.75,
+		  "velocity": 0.889763779527559
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 57,
+		  "name": "A3",
+		  "ticks": 15360,
+		  "time": 8,
+		  "velocity": 0.8582677165354331
+		},
+		{
+		  "duration": 3.5,
+		  "durationTicks": 6720,
+		  "midi": 67,
+		  "name": "G4",
+		  "ticks": 15840,
+		  "time": 8.25,
+		  "velocity": 0.968503937007874
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 69,
+		  "name": "A4",
+		  "ticks": 23040,
+		  "time": 12,
+		  "velocity": 0.905511811023622
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 67,
+		  "name": "G4",
+		  "ticks": 23520,
+		  "time": 12.25,
+		  "velocity": 0.8267716535433071
+		},
+		{
+		  "duration": 1.5,
+		  "durationTicks": 2880,
+		  "midi": 57,
+		  "name": "A3",
+		  "ticks": 24000,
+		  "time": 12.5,
+		  "velocity": 0.905511811023622
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 67,
+		  "name": "G4",
+		  "ticks": 26880,
+		  "time": 14,
+		  "velocity": 0.937007874015748
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 69,
+		  "name": "A4",
+		  "ticks": 27360,
+		  "time": 14.25,
+		  "velocity": 0.9606299212598425
+		},
+		{
+		  "duration": 0.5,
+		  "durationTicks": 960,
+		  "midi": 69,
+		  "name": "A4",
+		  "ticks": 28320,
+		  "time": 14.75,
+		  "velocity": 0.9763779527559056
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 59,
+		  "name": "B3",
+		  "ticks": 29280,
+		  "time": 15.25,
+		  "velocity": 0.905511811023622
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 67,
+		  "name": "G4",
+		  "ticks": 29760,
+		  "time": 15.5,
+		  "velocity": 0.9763779527559056
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 69,
+		  "name": "A4",
+		  "ticks": 30240,
+		  "time": 15.75,
+		  "velocity": 0.9291338582677166
+		},
+		{
+		  "duration": 0.75,
+		  "durationTicks": 1440,
+		  "midi": 57,
+		  "name": "A3",
+		  "ticks": 30720,
+		  "time": 16,
+		  "velocity": 0.7244094488188977
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 57,
+		  "name": "A3",
+		  "ticks": 32640,
+		  "time": 17,
+		  "velocity": 0.9763779527559056
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 59,
+		  "name": "B3",
+		  "ticks": 33600,
+		  "time": 17.5,
+		  "velocity": 0.8976377952755905
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 57,
+		  "name": "A3",
+		  "ticks": 34560,
+		  "time": 18,
+		  "velocity": 0.9291338582677166
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 55,
+		  "name": "G3",
+		  "ticks": 35520,
+		  "time": 18.5,
+		  "velocity": 0.8346456692913385
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 57,
+		  "name": "A3",
+		  "ticks": 36480,
+		  "time": 19,
+		  "velocity": 0.7874015748031497
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 59,
+		  "name": "B3",
+		  "ticks": 37440,
+		  "time": 19.5,
+		  "velocity": 0.8503937007874016
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 67,
+		  "name": "G4",
+		  "ticks": 38400,
+		  "time": 20,
+		  "velocity": 0.9448818897637795
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 69,
+		  "name": "A4",
+		  "ticks": 39360,
+		  "time": 20.5,
+		  "velocity": 0.9448818897637795
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 67,
+		  "name": "G4",
+		  "ticks": 40320,
+		  "time": 21,
+		  "velocity": 0.937007874015748
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 65,
+		  "name": "F4",
+		  "ticks": 41280,
+		  "time": 21.5,
+		  "velocity": 0.9763779527559056
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 67,
+		  "name": "G4",
+		  "ticks": 42240,
+		  "time": 22,
+		  "velocity": 0.9606299212598425
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 69,
+		  "name": "A4",
+		  "ticks": 43200,
+		  "time": 22.5,
+		  "velocity": 0.9606299212598425
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 67,
+		  "name": "G4",
+		  "ticks": 44160,
+		  "time": 23,
+		  "velocity": 0.952755905511811
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 69,
+		  "name": "A4",
+		  "ticks": 45120,
+		  "time": 23.5,
+		  "velocity": 0.9606299212598425
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 67,
+		  "name": "G4",
+		  "ticks": 46080,
+		  "time": 24,
+		  "velocity": 0.968503937007874
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 69,
+		  "name": "A4",
+		  "ticks": 47040,
+		  "time": 24.5,
+		  "velocity": 0.968503937007874
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 67,
+		  "name": "G4",
+		  "ticks": 48000,
+		  "time": 25,
+		  "velocity": 0.9763779527559056
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 69,
+		  "name": "A4",
+		  "ticks": 48960,
+		  "time": 25.5,
+		  "velocity": 0.9763779527559056
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 67,
+		  "name": "G4",
+		  "ticks": 49920,
+		  "time": 26,
+		  "velocity": 0.9763779527559056
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 69,
+		  "name": "A4",
+		  "ticks": 50880,
+		  "time": 26.5,
+		  "velocity": 1
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 55,
+		  "name": "G3",
+		  "ticks": 51360,
+		  "time": 26.75,
+		  "velocity": 0.8188976377952756
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 67,
+		  "name": "G4",
+		  "ticks": 51840,
+		  "time": 27,
+		  "velocity": 0.9763779527559056
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 67,
+		  "name": "G4",
+		  "ticks": 52800,
+		  "time": 27.5,
+		  "velocity": 0.952755905511811
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 57,
+		  "name": "A3",
+		  "ticks": 53280,
+		  "time": 27.75,
+		  "velocity": 0.8503937007874016
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 69,
+		  "name": "A4",
+		  "ticks": 53760,
+		  "time": 28,
+		  "velocity": 0.9921259842519685
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 69,
+		  "name": "A4",
+		  "ticks": 54720,
+		  "time": 28.5,
+		  "velocity": 0.9606299212598425
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 69,
+		  "name": "A4",
+		  "ticks": 55680,
+		  "time": 29,
+		  "velocity": 0.968503937007874
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 69,
+		  "name": "A4",
+		  "ticks": 56640,
+		  "time": 29.5,
+		  "velocity": 0.9448818897637795
+		},
+		{
+		  "duration": 1,
+		  "durationTicks": 1920,
+		  "midi": 71,
+		  "name": "B4",
+		  "ticks": 57600,
+		  "time": 30,
+		  "velocity": 0.937007874015748
+		},
+		{
+		  "duration": 1,
+		  "durationTicks": 1920,
+		  "midi": 69,
+		  "name": "A4",
+		  "ticks": 59520,
+		  "time": 31,
+		  "velocity": 0.8740157480314961
+		},
+		{
+		  "duration": 2,
+		  "durationTicks": 3840,
+		  "midi": 67,
+		  "name": "G4",
+		  "ticks": 61440,
+		  "time": 32,
+		  "velocity": 0.8740157480314961
+		},
+		{
+		  "duration": 1.5,
+		  "durationTicks": 2880,
+		  "midi": 59,
+		  "name": "B3",
+		  "ticks": 65280,
+		  "time": 34,
+		  "velocity": 0.84251968503937
+		},
+		{
+		  "duration": 2,
+		  "durationTicks": 3840,
+		  "midi": 57,
+		  "name": "A3",
+		  "ticks": 69120,
+		  "time": 36,
+		  "velocity": 0.8503937007874016
+		},
+		{
+		  "duration": 2,
+		  "durationTicks": 3840,
+		  "midi": 69,
+		  "name": "A4",
+		  "ticks": 72960,
+		  "time": 38,
+		  "velocity": 0.8740157480314961
+		},
+		{
+		  "duration": 2,
+		  "durationTicks": 3840,
+		  "midi": 55,
+		  "name": "G3",
+		  "ticks": 76800,
+		  "time": 40,
+		  "velocity": 0.8267716535433071
+		},
+		{
+		  "duration": 1.5,
+		  "durationTicks": 2880,
+		  "midi": 71,
+		  "name": "B4",
+		  "ticks": 80640,
+		  "time": 42,
+		  "velocity": 0.84251968503937
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 67,
+		  "name": "G4",
+		  "ticks": 84480,
+		  "time": 44,
+		  "velocity": 0.9212598425196851
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 67,
+		  "name": "G4",
+		  "ticks": 85440,
+		  "time": 44.5,
+		  "velocity": 0.968503937007874
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 57,
+		  "name": "A3",
+		  "ticks": 86400,
+		  "time": 45,
+		  "velocity": 0.9212598425196851
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 57,
+		  "name": "A3",
+		  "ticks": 87360,
+		  "time": 45.5,
+		  "velocity": 0.952755905511811
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 69,
+		  "name": "A4",
+		  "ticks": 88320,
+		  "time": 46,
+		  "velocity": 0.9763779527559056
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 69,
+		  "name": "A4",
+		  "ticks": 89280,
+		  "time": 46.5,
+		  "velocity": 0.984251968503937
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 59,
+		  "name": "B3",
+		  "ticks": 90240,
+		  "time": 47,
+		  "velocity": 0.889763779527559
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 59,
+		  "name": "B3",
+		  "ticks": 91200,
+		  "time": 47.5,
+		  "velocity": 0.9133858267716536
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 69,
+		  "name": "A4",
+		  "ticks": 91680,
+		  "time": 47.75,
+		  "velocity": 0.952755905511811
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 67,
+		  "name": "G4",
+		  "ticks": 92160,
+		  "time": 48,
+		  "velocity": 0.9763779527559056
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 67,
+		  "name": "G4",
+		  "ticks": 94080,
+		  "time": 49,
+		  "velocity": 0.9763779527559056
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 57,
+		  "name": "A3",
+		  "ticks": 95040,
+		  "time": 49.5,
+		  "velocity": 0.952755905511811
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 67,
+		  "name": "G4",
+		  "ticks": 95520,
+		  "time": 49.75,
+		  "velocity": 0.9448818897637795
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 67,
+		  "name": "G4",
+		  "ticks": 97920,
+		  "time": 51,
+		  "velocity": 0.9763779527559056
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 67,
+		  "name": "G4",
+		  "ticks": 98880,
+		  "time": 51.5,
+		  "velocity": 0.9606299212598425
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 57,
+		  "name": "A3",
+		  "ticks": 99840,
+		  "time": 52,
+		  "velocity": 0.9448818897637795
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 57,
+		  "name": "A3",
+		  "ticks": 100800,
+		  "time": 52.5,
+		  "velocity": 0.9448818897637795
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 69,
+		  "name": "A4",
+		  "ticks": 101760,
+		  "time": 53,
+		  "velocity": 0.9606299212598425
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 69,
+		  "name": "A4",
+		  "ticks": 102720,
+		  "time": 53.5,
+		  "velocity": 0.9606299212598425
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 55,
+		  "name": "G3",
+		  "ticks": 103680,
+		  "time": 54,
+		  "velocity": 0.8346456692913385
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 55,
+		  "name": "G3",
+		  "ticks": 104640,
+		  "time": 54.5,
+		  "velocity": 0.8661417322834646
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 71,
+		  "name": "B4",
+		  "ticks": 105600,
+		  "time": 55,
+		  "velocity": 0.952755905511811
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 53,
+		  "name": "F3",
+		  "ticks": 106560,
+		  "time": 55.5,
+		  "velocity": 0.7795275590551181
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 69,
+		  "name": "A4",
+		  "ticks": 107040,
+		  "time": 55.75,
+		  "velocity": 0.952755905511811
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 55,
+		  "name": "G3",
+		  "ticks": 107520,
+		  "time": 56,
+		  "velocity": 0.8503937007874016
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 67,
+		  "name": "G4",
+		  "ticks": 109440,
+		  "time": 57,
+		  "velocity": 0.9763779527559056
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 67,
+		  "name": "G4",
+		  "ticks": 110400,
+		  "time": 57.5,
+		  "velocity": 0.952755905511811
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 57,
+		  "name": "A3",
+		  "ticks": 110880,
+		  "time": 57.75,
+		  "velocity": 0.8267716535433071
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 59,
+		  "name": "B3",
+		  "ticks": 111360,
+		  "time": 58,
+		  "velocity": 0.8740157480314961
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 59,
+		  "name": "B3",
+		  "ticks": 112320,
+		  "time": 58.5,
+		  "velocity": 0.889763779527559
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 59,
+		  "name": "B3",
+		  "ticks": 113280,
+		  "time": 59,
+		  "velocity": 0.9291338582677166
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 59,
+		  "name": "B3",
+		  "ticks": 114240,
+		  "time": 59.5,
+		  "velocity": 0.9212598425196851
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 67,
+		  "name": "G4",
+		  "ticks": 114720,
+		  "time": 59.75,
+		  "velocity": 0.8503937007874016
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 69,
+		  "name": "A4",
+		  "ticks": 115200,
+		  "time": 60,
+		  "velocity": 0.9763779527559056
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 69,
+		  "name": "A4",
+		  "ticks": 116160,
+		  "time": 60.5,
+		  "velocity": 0.9606299212598425
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 69,
+		  "name": "A4",
+		  "ticks": 117120,
+		  "time": 61,
+		  "velocity": 0.9763779527559056
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 69,
+		  "name": "A4",
+		  "ticks": 118080,
+		  "time": 61.5,
+		  "velocity": 0.9448818897637795
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 67,
+		  "name": "G4",
+		  "ticks": 118560,
+		  "time": 61.75,
+		  "velocity": 0.8740157480314961
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 69,
+		  "name": "A4",
+		  "ticks": 119040,
+		  "time": 62,
+		  "velocity": 0.952755905511811
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 55,
+		  "name": "G3",
+		  "ticks": 120000,
+		  "time": 62.5,
+		  "velocity": 0.8661417322834646
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 69,
+		  "name": "A4",
+		  "ticks": 120960,
+		  "time": 63,
+		  "velocity": 0.9606299212598425
+		},
+		{
+		  "duration": 0.25,
+		  "durationTicks": 480,
+		  "midi": 67,
+		  "name": "G4",
+		  "ticks": 121920,
+		  "time": 63.5,
+		  "velocity": 0.937007874015748
+		},
+		{
+		  "duration": 2,
+		  "durationTicks": 3840,
+		  "midi": 55,
+		  "name": "G3",
+		  "ticks": 122880,
+		  "time": 64,
+		  "velocity": 0.9291338582677166
+		}
+	  ]
