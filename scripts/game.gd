@@ -6,6 +6,11 @@ var vh : float
 
 var sensitivity := 1.8
 var cursor_x := 640.0
+
+var total_notes : int
+var score := 0
+var raw_s := 0.0
+
 var recorded = [[], [], [], [], [], []]
 
 #var notes = [
@@ -28,8 +33,6 @@ var notes = [
 	[],
 	[]
 ]
-
-var score := 0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -70,6 +73,7 @@ func _exit_tree() -> void:
 func _load_chart():
 	var chart = FileAccess.open('res://charts/yay.json', FileAccess.READ).get_as_text()
 	var data = JSON.parse_string(chart)
+	total_notes = data.size()
 	for note in data:
 		var lane = int(note["midi"]) % 6
 
@@ -128,7 +132,7 @@ func _draw() -> void:
 			draw_colored_polygon(PackedVector2Array([tleft, tright, bright, bleft]), Color("ffffffff", 0.8))
 			#draw_line(start, end, Color.WHITE, 5)
 	
-	draw_string(ThemeDB.fallback_font, Vector2(60, 60), "Score: " + str(score), HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color("2e111eff"))
+	draw_string(ThemeDB.fallback_font, Vector2(60, 60), "Score: " + str(score), HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color("ffffffff"))
 
 # i want the notes to be rectangles instead of lines and i tried increasing its width but YIKES
 # anyway i found out abt draw_coloured_polygon() so ima use it
@@ -178,10 +182,31 @@ func _handle_lane_press(lane: int) -> void:
 		return
 	var note = lane_notes[0]
 	var beat = note["beat"]
-	if abs($conductor.beat - beat) <= 0.8:
+	var diff = abs($conductor.beat - beat)
+	
+	if diff <= 0.15:
 		lane_notes.pop_front()
 		$hit.play()
-		score += 1
+		print("PERFECT")
+		raw_s += 1.0
+	elif diff <= 0.20:
+		lane_notes.pop_front()
+		$hit.play()
+		print("GOOD")
+		raw_s += 0.75
+	elif diff <= 0.40:
+		lane_notes.pop_front()
+		$hit.play()
+		print("NORMAL")
+		raw_s += 0.5
+	elif diff <= 0.60:
+		lane_notes.pop_front()
+		$hit.play()
+		print("BAD")
+		raw_s += 0.25
+	
+	if total_notes > 0:
+		score = round((raw_s / total_notes) * 1000000)
 		
 		
 
