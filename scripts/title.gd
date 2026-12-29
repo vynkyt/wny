@@ -4,6 +4,7 @@ extends Node
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+	ResourceLoader.load_threaded_request("res://scenes/intro.tscn")
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
@@ -17,4 +18,4 @@ func _input(event: InputEvent):
 	
 func _buttonPressed(event: InputEvent):
 	if event.is_action_pressed("continue"):
-		get_tree().change_scene_to_file("res://scenes/home.tscn")
+		get_tree().change_scene_to_file("res://scenes/intro.tscn")

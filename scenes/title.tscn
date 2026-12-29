@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cu3m4wlhymstf" path="res://scripts/title.gd" id="1_pyl7j"]
 [ext_resource type="Texture2D" uid="uid://ccn3fdswc8wwy" path="res://assets/art/space.png" id="4_b3w7a"]
+[ext_resource type="Texture2D" uid="uid://brrvldehsvnq7" path="res://assets/art/Untitled_Artwork (3).png" id="4_pyl7j"]
 [ext_resource type="AudioStream" uid="uid://b348ac4d4c6to" path="res://assets/audio/wny_bg.mp3" id="4_yql1r"]
 
 [node name="Title" type="Control" unique_id=1953348359]
@@ -37,5 +38,22 @@ offset_bottom = 237.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("4_b3w7a")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="UntitledArtwork(3)" type="TextureRect" parent="." unique_id=409173511]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -640.0
+offset_top = -360.0
+offset_right = 640.0
+offset_bottom = 360.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_pyl7j")
 expand_mode = 1
 stretch_mode = 4

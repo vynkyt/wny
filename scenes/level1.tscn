@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://qbkp3cbnp4bg" path="res://scripts/conductor.gd" id="3_ru4tf"]
 [ext_resource type="Texture2D" uid="uid://b6262xiwiqfoy" path="res://assets/art/chibi.PNG" id="4_dwgg1"]
 [ext_resource type="AudioStream" uid="uid://dj2j6n06px2pr" path="res://assets/audio/osu-hit-sound.mp3" id="4_ru4tf"]
+[ext_resource type="Texture2D" uid="uid://b8s1cuo2vspxa" path="res://assets/art/defaultbg.jpg" id="5_6sh32"]
 
 [node name="Node2D" type="Node2D" unique_id=1496182369]
 script = ExtResource("1_m7ahb")
@@ -18,15 +19,25 @@ script = ExtResource("3_ru4tf")
 stream = ExtResource("4_ru4tf")
 max_polyphony = 4
 
+[node name="Defaultbg" type="TextureRect" parent="." unique_id=529294014]
+show_behind_parent = true
+z_index = -1
+custom_minimum_size = Vector2(1280, 720)
+offset_right = 1280.0
+offset_bottom = 720.0
+texture = ExtResource("5_6sh32")
+expand_mode = 1
+stretch_mode = 4
+
 [node name="estrella_cursor" type="TextureRect" parent="." unique_id=574663114]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 539.0
-offset_top = 437.0
-offset_right = 798.0
+offset_left = 522.0
+offset_top = 408.0
+offset_right = 806.0
 offset_bottom = 675.0
 grow_horizontal = 2
 grow_vertical = 2

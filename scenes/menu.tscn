@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://becasiw7evirm"]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=1113171432]
+
+[node name="Control" type="Control" parent="." unique_id=1536816829]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="Control" unique_id=1681460278]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.52156866, 0.45882353, 0.39215687, 0.44705883)
+
+[node name="PanelContainer" type="PanelContainer" parent="Control" unique_id=2076778285]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.2
+anchor_bottom = 1.0
+offset_right = -64.0
+
+[node name="MarginContainer" type="MarginContainer" parent="Control/PanelContainer" unique_id=2081945209]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 24
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/PanelContainer/MarginContainer" unique_id=1602648178]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="Control/PanelContainer/MarginContainer" unique_id=923128112]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="Control/PanelContainer/MarginContainer" unique_id=474719241]
+layout_mode = 2
+theme_override_constants/separation = 30

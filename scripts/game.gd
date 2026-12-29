@@ -4,7 +4,7 @@ var screen_size : Vector2
 var vw : float
 var vh : float
 
-var sensitivity := 1.5
+var sensitivity := 1.8
 var cursor_x := 640.0
 var recorded = [[], [], [], [], [], []]
 
@@ -100,17 +100,17 @@ func _draw() -> void:
 	for i in 7:
 		var start = Vector2(_pov_x(i, 50), 50)
 		var end = Vector2(_pov_x(i, 720), 720)
-		draw_line(start, end, Color("2e111eff"))
+		draw_line(start, end, Color("ffffffff"), 2)
 		#if i < 4:
 		#	var label_pos = Vector2(100 * (i+0.5) + 200, 620 + 30)
 		#	draw_string(ThemeDB.fallback_font, label_pos, str(i+1), HORIZONTAL_ALIGNMENT_CENTER)
 
 	var judge_start = Vector2(_pov_x(0, 585), 585)
 	var judge_end = Vector2(_pov_x(6, 585), 585)
-	draw_line(judge_start, judge_end, Color("2e111eff"), 2.5)
+	draw_line(judge_start, judge_end, Color("ffffffff"), 3.5)
 	var judge_start1 = Vector2(_pov_x(0, 625), 625)
 	var judge_end1 = Vector2(_pov_x(6, 625), 625)
-	draw_line(judge_start1, judge_end1, Color("2e111eff"), 2.5)
+	draw_line(judge_start1, judge_end1, Color("ffffffff"), 3.5)
 
 	for i in 6:
 		for note in notes[i]:
@@ -125,7 +125,7 @@ func _draw() -> void:
 			var bleft = Vector2(_pov_x(i, y), y)
 			var bright = Vector2(_pov_x(i + 1, y), y)
 			
-			draw_colored_polygon(PackedVector2Array([tleft, tright, bright, bleft]), Color("2e111eff", 0.8))
+			draw_colored_polygon(PackedVector2Array([tleft, tright, bright, bleft]), Color("ffffffff", 0.8))
 			#draw_line(start, end, Color.WHITE, 5)
 	
 	draw_string(ThemeDB.fallback_font, Vector2(60, 60), "Score: " + str(score), HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color("2e111eff"))
