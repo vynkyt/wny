@@ -10,6 +10,8 @@ var cursor_x := 640.0
 var total_notes : int
 var score := 0
 var raw_s := 0.0
+var text_s := ""
+var combo := 0
 
 var recorded = [[], [], [], [], [], []]
 
@@ -46,13 +48,17 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	queue_redraw()
-
+	
 	for i in 6:
 		var lane = notes[i]
 		while not lane.is_empty():
 			var note = lane[0]
-			if note["beat"] < $conductor.beat - 0.5:
+			var beat = note["beat"]
+			var diff = $conductor.beat - beat
+			if diff > 0.5:
 				lane.pop_front()
+				text_s = "MISS"
+				combo = 0
 			else:
 				break
 	_cursor_move()
@@ -109,11 +115,11 @@ func _draw() -> void:
 		#	var label_pos = Vector2(100 * (i+0.5) + 200, 620 + 30)
 		#	draw_string(ThemeDB.fallback_font, label_pos, str(i+1), HORIZONTAL_ALIGNMENT_CENTER)
 
-	var judge_start = Vector2(_pov_x(0, 585), 585)
-	var judge_end = Vector2(_pov_x(6, 585), 585)
+	var judge_start = Vector2(_pov_x(0, 580), 580)
+	var judge_end = Vector2(_pov_x(6, 580), 580)
 	draw_line(judge_start, judge_end, Color("ffffffff"), 3.5)
-	var judge_start1 = Vector2(_pov_x(0, 625), 625)
-	var judge_end1 = Vector2(_pov_x(6, 625), 625)
+	var judge_start1 = Vector2(_pov_x(0, 630), 630)
+	var judge_end1 = Vector2(_pov_x(6, 630), 630)
 	draw_line(judge_start1, judge_end1, Color("ffffffff"), 3.5)
 
 	for i in 6:
@@ -132,8 +138,20 @@ func _draw() -> void:
 			draw_colored_polygon(PackedVector2Array([tleft, tright, bright, bleft]), Color("ffffffff", 0.8))
 			#draw_line(start, end, Color.WHITE, 5)
 	
-	draw_string(ThemeDB.fallback_font, Vector2(60, 60), "Score: " + str(score), HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color("ffffffff"))
-
+	draw_string(ThemeDB.fallback_font, Vector2(60, 60), "Score: " + str(score), HORIZONTAL_ALIGNMENT_LEFT, -1, 25, Color("ffffffff"))
+	if text_s == "PERFECT":
+		draw_string(ThemeDB.fallback_font, Vector2(60, 100), str(text_s), HORIZONTAL_ALIGNMENT_LEFT, -1, 25, Color("35fffeff"))
+	elif text_s == "GOOD":
+		draw_string(ThemeDB.fallback_font, Vector2(60, 100), str(text_s), HORIZONTAL_ALIGNMENT_LEFT, -1, 25, Color("23ffb1ff"))
+	elif text_s == "NORMAL":
+		draw_string(ThemeDB.fallback_font, Vector2(60, 100), str(text_s), HORIZONTAL_ALIGNMENT_LEFT, -1, 25, Color("f5ff28ff"))
+	elif text_s == "BAD":
+		draw_string(ThemeDB.fallback_font, Vector2(60, 100), str(text_s), HORIZONTAL_ALIGNMENT_LEFT, -1, 25, Color("ff1d8cff"))
+	elif text_s == "MISS":
+		draw_string(ThemeDB.fallback_font, Vector2(60, 100), str(text_s), HORIZONTAL_ALIGNMENT_LEFT, -1, 25, Color("ff7275ff"))
+	
+	if combo != 0:
+		draw_string(ThemeDB.fallback_font, Vector2(60, 140), "Combo: " + str(combo), HORIZONTAL_ALIGNMENT_LEFT, -1, 25, Color("81ff00ff"))
 # i want the notes to be rectangles instead of lines and i tried increasing its width but YIKES
 # anyway i found out abt draw_coloured_polygon() so ima use it
 # ok now i need to change this input from 1234 to cursor+z
@@ -184,26 +202,30 @@ func _handle_lane_press(lane: int) -> void:
 	var beat = note["beat"]
 	var diff = abs($conductor.beat - beat)
 	
-	if diff <= 0.15:
+	if diff <= 0.05:
 		lane_notes.pop_front()
 		$hit.play()
-		print("PERFECT")
+		text_s = "PERFECT"
 		raw_s += 1.0
-	elif diff <= 0.20:
+		combo += 2
+	elif diff <= 0.15:
 		lane_notes.pop_front()
 		$hit.play()
-		print("GOOD")
+		text_s = "GOOD"
 		raw_s += 0.75
-	elif diff <= 0.40:
+		combo += 1
+	elif diff <= 0.35:
 		lane_notes.pop_front()
 		$hit.play()
-		print("NORMAL")
+		text_s = "NORMAL"
 		raw_s += 0.5
-	elif diff <= 0.60:
+		combo = 0
+	elif diff <= 0.50:
 		lane_notes.pop_front()
 		$hit.play()
-		print("BAD")
+		text_s = "BAD"
 		raw_s += 0.25
+		combo = 0
 	
 	if total_notes > 0:
 		score = round((raw_s / total_notes) * 1000000)
