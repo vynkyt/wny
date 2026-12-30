@@ -109,8 +109,12 @@ func _note_y(beat: float) -> float:
 func _draw() -> void:
 	for i in 7:
 		var start = Vector2(_pov_x(i, 50), 50)
+		var mid = Vector2(_pov_x(i, 250), 250)
 		var end = Vector2(_pov_x(i, 720), 720)
-		draw_line(start, end, Color("ffffffff"), 2)
+		draw_polyline_colors(
+			PackedVector2Array([end, mid, start]), 
+			PackedColorArray([Color("ffffffff"), Color("ffffff96"), Color("ffffff0a"), Color("ffffff00")]), 
+			2)
 		#if i < 4:
 		#	var label_pos = Vector2(100 * (i+0.5) + 200, 620 + 30)
 		#	draw_string(ThemeDB.fallback_font, label_pos, str(i+1), HORIZONTAL_ALIGNMENT_CENTER)
