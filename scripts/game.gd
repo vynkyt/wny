@@ -85,7 +85,7 @@ func _process(_delta: float) -> void:
 					combo = 0
 				else:
 					break
-			elif diff > 0.5:
+			elif diff > 0.17:
 				lane.pop_front()
 				text_s = "MISS"
 				combo = 0
@@ -250,25 +250,25 @@ func _handle_lane_press(lane: int) -> void:
 	var diff = abs($conductor.beat - beat)
 	
 	if note["type"] != "hold":
-		if diff <= 0.05:
+		if diff <= 0.02:
 			lane_notes.pop_front()
 			$hit.play()
 			text_s = "PERFECT"
 			raw_s += 1.0
 			combo += 2
-		elif diff <= 0.15:
+		elif diff <= 0.07:
 			lane_notes.pop_front()
 			$hit.play()
 			text_s = "GOOD"
 			raw_s += 0.75
 			combo += 1
-		elif diff <= 0.35:
+		elif diff <= 0.12:
 			lane_notes.pop_front()
 			$hit.play()
 			text_s = "NORMAL"
 			raw_s += 0.5
 			combo = 0
-		elif diff <= 0.50:
+		elif diff <= 0.17:
 			lane_notes.pop_front()
 			$hit.play()
 			text_s = "BAD"
