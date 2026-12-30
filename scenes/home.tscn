@@ -1,9 +1,8 @@
 [gd_scene format=3 uid="uid://cucaqsl4lon1v"]
 
 [ext_resource type="Script" uid="uid://djupk0s3k67oe" path="res://scripts/home.gd" id="1_w18ys"]
-[ext_resource type="Texture2D" uid="uid://cjopacqq785qx" path="res://assets/art/homescreen.png" id="2_w18ys"]
-[ext_resource type="Texture2D" uid="uid://cctmtav8clyrh" path="res://assets/art/pit.png" id="3_w18ys"]
-[ext_resource type="Texture2D" uid="uid://b6262xiwiqfoy" path="res://assets/art/chibi.PNG" id="4_reixx"]
+[ext_resource type="Texture2D" uid="uid://bgwgwq3gjl37k" path="res://assets/art/Untitled_Artwork 2 (1).png" id="2_w18ys"]
+[ext_resource type="Texture2D" uid="uid://cwrh4y08v8dia" path="res://assets/art/ditsy.png" id="3_reixx"]
 
 [node name="Home" type="Control" unique_id=707708075]
 layout_mode = 3
@@ -16,89 +15,36 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_w18ys")
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=1964519401]
-layout_mode = 0
+[node name="homesbg" type="TextureRect" parent="." unique_id=1578843282]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
 offset_left = -640.0
-offset_top = -363.0
+offset_top = -360.0
 offset_right = 640.0
-offset_bottom = 357.0
+offset_bottom = 360.0
+grow_horizontal = 2
+grow_vertical = 2
 texture = ExtResource("2_w18ys")
-stretch_mode = 4
-
-[node name="Level1" type="TextureButton" parent="." unique_id=718827495]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -300.0
-offset_top = 252.0
-offset_right = -159.0
-offset_bottom = 331.0
-grow_horizontal = 2
-grow_vertical = 2
-texture_normal = ExtResource("3_w18ys")
-ignore_texture_size = true
-stretch_mode = 4
-
-[node name="Level2" type="TextureButton" parent="." unique_id=1344128454]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = 170.0
-offset_top = 13.0
-offset_right = 311.0
-offset_bottom = 92.0
-grow_horizontal = 2
-grow_vertical = 2
-texture_normal = ExtResource("3_w18ys")
-ignore_texture_size = true
-stretch_mode = 4
-
-[node name="Level3" type="TextureButton" parent="." unique_id=664889097]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -234.0
-offset_top = -168.0
-offset_right = -93.0
-offset_bottom = -89.0
-grow_horizontal = 2
-grow_vertical = 2
-texture_normal = ExtResource("3_w18ys")
-ignore_texture_size = true
-stretch_mode = 4
-
-[node name="Level4" type="TextureButton" parent="." unique_id=1645464557]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = 145.0
-offset_top = -337.0
-offset_right = 286.0
-offset_bottom = -258.0
-grow_horizontal = 2
-grow_vertical = 2
-texture_normal = ExtResource("3_w18ys")
-ignore_texture_size = true
-stretch_mode = 4
-
-[node name="Chibi" type="TextureRect" parent="." unique_id=144354530]
-layout_mode = 0
-offset_left = 224.0
-offset_top = 48.0
-offset_right = 507.0
-offset_bottom = 331.0
-texture = ExtResource("4_reixx")
 expand_mode = 1
+stretch_mode = 4
+
+[node name="Level1" type="TextureButton" parent="." unique_id=700893372]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 216.0
+offset_top = 152.0
+offset_right = 326.0
+offset_bottom = 263.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("3_reixx")
+ignore_texture_size = true
 stretch_mode = 4

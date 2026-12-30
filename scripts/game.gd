@@ -46,6 +46,7 @@ func _ready() -> void:
 	_load_chart()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
+#ok so hold notes should be in process so it can const check if it's held down
 func _process(_delta: float) -> void:
 	queue_redraw()
 	
@@ -55,7 +56,36 @@ func _process(_delta: float) -> void:
 			var note = lane[0]
 			var beat = note["beat"]
 			var diff = $conductor.beat - beat
-			if diff > 0.5:
+			var end_hold = beat + note["duration"]
+			var hold_diff = end_hold - $conductor.beat
+			if note["type"] == "hold" and note["holding"]:
+				if hold_diff <= 0.05:
+					lane.pop_front()
+					$hit.play()
+					text_s = "PERFECT"
+					raw_s += 1.0
+					combo += 2
+				elif hold_diff <= 0.15:
+					lane.pop_front()
+					$hit.play()
+					text_s = "GOOD"
+					raw_s += 0.75
+					combo += 1
+				elif hold_diff <= 0.35:
+					lane.pop_front()
+					$hit.play()
+					text_s = "NORMAL"
+					raw_s += 0.5
+					combo = 0
+				elif hold_diff <= 0.50:
+					lane.pop_front()
+					$hit.play()
+					text_s = "BAD"
+					raw_s += 0.25
+					combo = 0
+				else:
+					break
+			elif diff > 0.5:
 				lane.pop_front()
 				text_s = "MISS"
 				combo = 0
@@ -116,7 +146,7 @@ func _draw() -> void:
 		var end = Vector2(_pov_x(i, 720), 720)
 		draw_polyline_colors(
 			PackedVector2Array([end, mid, start]), 
-			PackedColorArray([Color("ffffffff"), Color("ffffff96"), Color("ffffff0a"), Color("ffffff00")]), 
+			PackedColorArray([Color("ffffffff"), Color("ffffff96"), Color("ffffff0a")]), 
 			2)
 		#if i < 4:
 		#	var label_pos = Vector2(100 * (i+0.5) + 200, 620 + 30)
@@ -219,31 +249,35 @@ func _handle_lane_press(lane: int) -> void:
 	var beat = note["beat"]
 	var diff = abs($conductor.beat - beat)
 	
-	if diff <= 0.05:
-		lane_notes.pop_front()
-		$hit.play()
-		text_s = "PERFECT"
-		raw_s += 1.0
-		combo += 2
-	elif diff <= 0.15:
-		lane_notes.pop_front()
-		$hit.play()
-		text_s = "GOOD"
-		raw_s += 0.75
-		combo += 1
-	elif diff <= 0.35:
-		lane_notes.pop_front()
-		$hit.play()
-		text_s = "NORMAL"
-		raw_s += 0.5
-		combo = 0
+	if note["type"] != "hold":
+		if diff <= 0.05:
+			lane_notes.pop_front()
+			$hit.play()
+			text_s = "PERFECT"
+			raw_s += 1.0
+			combo += 2
+		elif diff <= 0.15:
+			lane_notes.pop_front()
+			$hit.play()
+			text_s = "GOOD"
+			raw_s += 0.75
+			combo += 1
+		elif diff <= 0.35:
+			lane_notes.pop_front()
+			$hit.play()
+			text_s = "NORMAL"
+			raw_s += 0.5
+			combo = 0
+		elif diff <= 0.50:
+			lane_notes.pop_front()
+			$hit.play()
+			text_s = "BAD"
+			raw_s += 0.25
+			combo = 0
 	elif diff <= 0.50:
-		lane_notes.pop_front()
+		note["holding"] = true
 		$hit.play()
-		text_s = "BAD"
-		raw_s += 0.25
-		combo = 0
-	
+		
 	if total_notes > 0:
 		score = round((raw_s / total_notes) * 1000000)
 		
