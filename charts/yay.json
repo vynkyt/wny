@@ -6,7 +6,7 @@
 		  "name": "G4",
 		  "ticks": 7680,
 		  "time": 4,
-		  "velocity": 0.8740157480314961
+		  "velocity": 0.8740157480314961,
 		},
 		{
 		  "duration": 0.5,
@@ -411,7 +411,8 @@
 		  "name": "G4",
 		  "ticks": 61440,
 		  "time": 32,
-		  "velocity": 0.8740157480314961
+		  "velocity": 0.8740157480314961,
+		  "type": "hold"
 		},
 		{
 		  "duration": 1.5,

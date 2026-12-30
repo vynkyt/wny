@@ -80,15 +80,18 @@ func _load_chart():
 	var chart = FileAccess.open('res://charts/yay.json', FileAccess.READ).get_as_text()
 	var data = JSON.parse_string(chart)
 	total_notes = data.size()
+	
 	for note in data:
 		var lane = int(note["midi"]) % 6
-
+		var type : String = note.get("type", "normal")
+	
 		notes[lane].append({
 		"beat": note["time"],
-		#"duration": note["duration"] * $conductor.bpm / 60.0,
+		"duration": note["duration"],
 		"midi": note["midi"],
-		"type": "normal"
-	})
+		"type": type,
+		"holding": false
+		})
 			
 	
 func _pov_x(i: int, y: float):
@@ -129,9 +132,19 @@ func _draw() -> void:
 	for i in 6:
 		for note in notes[i]:
 			var beat = note["beat"]
-			var y = _note_y(beat - 0.08)
+			var start_beat = beat
+			var end_beat : float
+			if note["type"] == "hold":
+				end_beat = beat + note["duration"] 
+				if note["holding"]:
+					start_beat = maxf(beat, $conductor.beat)
+			else:
+				start_beat = beat
+				end_beat = beat + 0.08
+				
+			var y = _note_y(start_beat - 0.08)
 			#var note_height = 25.0 * (y / vh)
-			var y_top = _note_y(beat + 0.08)
+			var y_top = _note_y(end_beat)
 			if y_top < 50:
 				continue
 			var tleft = Vector2(_pov_x(i, y_top), y_top)
