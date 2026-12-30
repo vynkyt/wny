@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://du4ov2le56udn"
-path="res://.godot/imported/star-cursor.png-8595155ce8095da24f415d85c054b23f.ctex"
+uid="uid://ccn3fdswc8wwy"
+path="res://.godot/imported/space.png-9a6f508acafc215aac22867474bdfe2b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/star-cursor.png"
-dest_files=["res://.godot/imported/star-cursor.png-8595155ce8095da24f415d85c054b23f.ctex"]
+source_file="res://assets/art/legacy/space.png"
+dest_files=["res://.godot/imported/space.png-9a6f508acafc215aac22867474bdfe2b.ctex"]
 
 [params]
 

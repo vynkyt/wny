@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bress3h0m8yoe"
-path="res://.godot/imported/titlescreen.png-04c4969d970376b126124247aa80ea96.ctex"
+uid="uid://ca74wxiueqfxr"
+path="res://.godot/imported/oldchibi.PNG-7476d9d6bb8a35c7fd60dfc160d0c328.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/titlescreen.png"
-dest_files=["res://.godot/imported/titlescreen.png-04c4969d970376b126124247aa80ea96.ctex"]
+source_file="res://assets/art/legacy/oldchibi.PNG"
+dest_files=["res://.godot/imported/oldchibi.PNG-7476d9d6bb8a35c7fd60dfc160d0c328.ctex"]
 
 [params]
 

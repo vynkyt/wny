@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ccn3fdswc8wwy"
-path="res://.godot/imported/space.png-ad3778f784967a862e5c2527972d3d27.ctex"
+uid="uid://cctmtav8clyrh"
+path="res://.godot/imported/pit.png-db070a3a720671a08113bb19f871d58a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/space.png"
-dest_files=["res://.godot/imported/space.png-ad3778f784967a862e5c2527972d3d27.ctex"]
+source_file="res://assets/art/legacy/pit.png"
+dest_files=["res://.godot/imported/pit.png-db070a3a720671a08113bb19f871d58a.ctex"]
 
 [params]
 

@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://dsam48nfesr38"]
 
 [ext_resource type="Script" uid="uid://cu3m4wlhymstf" path="res://scripts/title.gd" id="1_pyl7j"]
-[ext_resource type="Texture2D" uid="uid://ccn3fdswc8wwy" path="res://assets/art/space.png" id="4_b3w7a"]
-[ext_resource type="Texture2D" uid="uid://brrvldehsvnq7" path="res://assets/art/Untitled_Artwork (3).png" id="4_pyl7j"]
+[ext_resource type="Texture2D" uid="uid://ccn3fdswc8wwy" path="res://assets/art/legacy/space.png" id="4_b3w7a"]
+[ext_resource type="Texture2D" uid="uid://brrvldehsvnq7" path="res://assets/bg/titles.png" id="4_pyl7j"]
 [ext_resource type="AudioStream" uid="uid://b348ac4d4c6to" path="res://assets/audio/wny_bg.mp3" id="4_yql1r"]
 
 [node name="Title" type="Control" unique_id=1953348359]

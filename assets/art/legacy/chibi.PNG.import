@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cctmtav8clyrh"
-path="res://.godot/imported/pit.png-4cc2bea7f35eb4223720f37c287d566c.ctex"
+uid="uid://b6262xiwiqfoy"
+path="res://.godot/imported/chibi.PNG-556d0952a0b9b7948f11017b8d02110e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/pit.png"
-dest_files=["res://.godot/imported/pit.png-4cc2bea7f35eb4223720f37c287d566c.ctex"]
+source_file="res://assets/art/legacy/chibi.PNG"
+dest_files=["res://.godot/imported/chibi.PNG-556d0952a0b9b7948f11017b8d02110e.ctex"]
 
 [params]
 
