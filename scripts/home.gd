@@ -3,6 +3,7 @@ extends Node
 @onready var level_1: TextureButton = $Level1
 @onready var estrella: TextureButton = $estrella
 @onready var estrella_log: RichTextLabel = $estrella_log
+var tween = create_tween()
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -16,7 +17,6 @@ func _process(_delta: float) -> void:
 	pass
 	
 func _pressed(level):
-	var tween = create_tween()
 	match level:
 		1:
 			get_tree().change_scene_to_file("res://scenes/level1.tscn")
