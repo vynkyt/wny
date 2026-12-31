@@ -4,10 +4,14 @@
 [ext_resource type="Texture2D" uid="uid://bgwgwq3gjl37k" path="res://assets/bg/homes.png" id="2_w18ys"]
 [ext_resource type="Texture2D" uid="uid://cwrh4y08v8dia" path="res://assets/art/ditsy.png" id="3_reixx"]
 [ext_resource type="Texture2D" uid="uid://7fv0qxm7jt77" path="res://assets/art/expression1.png" id="3_uhids"]
+[ext_resource type="Texture2D" uid="uid://dqfch25avglcr" path="res://assets/art/glow.png" id="4_vc333"]
 [ext_resource type="Texture2D" uid="uid://4u2atpsuibbf" path="res://assets/art/girl a.png" id="5_mahjx"]
 [ext_resource type="Texture2D" uid="uid://n580cjeide2i" path="res://assets/art/supernova.png" id="6_4fycn"]
 [ext_resource type="Texture2D" uid="uid://d0sbmhmckq01m" path="res://assets/art/huli.png" id="7_4fycn"]
 [ext_resource type="FontFile" uid="uid://p81cmtbsq12" path="res://assets/fonts/Gaegu-Bold.ttf" id="8_vc333"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ltr66"]
+blend_mode = 1
 
 [node name="Home" type="Control" unique_id=707708075]
 layout_mode = 3
@@ -51,6 +55,25 @@ offset_bottom = 360.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("3_uhids")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="glow" type="TextureRect" parent="." unique_id=60820477]
+modulate = Color(1, 1, 1, 0)
+material = SubResource("CanvasItemMaterial_ltr66")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -640.0
+offset_top = -360.0
+offset_right = 640.0
+offset_bottom = 360.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_vc333")
 expand_mode = 1
 stretch_mode = 4
 
@@ -132,11 +155,12 @@ stretch_mode = 4
 [node name="estrella_log" type="RichTextLabel" parent="." unique_id=752157564]
 layout_mode = 0
 offset_left = -569.0
-offset_top = 224.0
-offset_right = 78.0
+offset_top = 237.0
+offset_right = 113.0
 offset_bottom = 305.0
 theme_override_fonts/normal_font = ExtResource("8_vc333")
 text = "click on a star ♪"
+scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
 resize_font_to_fit = true
