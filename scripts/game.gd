@@ -91,6 +91,7 @@ func _process(_delta: float) -> void:
 			elif diff > 0.17:
 				lane.pop_front()
 				text_s = "MISS"
+				estrella_cursor.texture = ESTRELLA_CUR
 				estrella_cursor.texture = MISS
 				combo = 0
 			else:
@@ -263,6 +264,7 @@ func _handle_lane_press(lane: int) -> void:
 			lane_notes.pop_front()
 			$hit.play()
 			text_s = "PERFECT"
+			estrella_cursor.texture = ESTRELLA_CUR
 			estrella_cursor.texture = PERFECT
 			raw_s += 1.0
 			combo += 2
@@ -270,6 +272,7 @@ func _handle_lane_press(lane: int) -> void:
 			lane_notes.pop_front()
 			$hit.play()
 			text_s = "GOOD"
+			estrella_cursor.texture = ESTRELLA_CUR
 			estrella_cursor.texture = GOOD
 			raw_s += 0.75
 			combo += 1
@@ -284,6 +287,7 @@ func _handle_lane_press(lane: int) -> void:
 			lane_notes.pop_front()
 			$hit.play()
 			text_s = "BAD"
+			estrella_cursor.texture = ESTRELLA_CUR
 			estrella_cursor.texture = BAD
 			raw_s += 0.25
 			combo = 0
