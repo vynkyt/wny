@@ -14,7 +14,32 @@ var text_s := ""
 var combo := 0
 
 var recorded = [[], [], [], [], [], []]
-
+# old code dum to use later:
+#if hold_diff <= 0.05:
+#					lane.pop_front()
+#					$hit.play()
+#					text_s = "PERFECT"
+#					raw_s += 1.0
+#					combo += 2
+#				elif hold_diff <= 0.15:
+#					lane.pop_front()
+#					$hit.play()
+#					text_s = "GOOD"
+#					raw_s += 0.75
+#					combo += 1
+#				elif hold_diff <= 0.35:
+#					lane.pop_front()
+#					$hit.play()
+#					text_s = "NORMAL"
+#					raw_s += 0.5
+#					combo = 0
+#				elif hold_diff <= 0.50:
+#					lane.pop_front()
+#					$hit.play()
+#					text_s = "BAD"
+#					raw_s += 0.25
+#					combo = 0
+					
 #var notes = [
 #	[{"beat": 2, "type": "normal"}, {"beat": 7, "type": "normal"},
 #	{"beat": 16, "type": "normal"}, {"beat": 17, "type": "normal"}
@@ -50,6 +75,8 @@ func _ready() -> void:
 # ok rn all hold notes will end in a bad res cuz that's the closest end n it will always reach bad before good so
 # what if i change it all to >= so it reaches perfect before bad first bc it reads from the end to addition
 # and if released sooner then miss?
+# ok im gonna try removing the entire p/g/n/b/m logic from process and only leave miss just like tap
+# so it doesnt check so constantly that bad recahes first every time so it can only check if it goes way past the end or way early
 func _process(_delta: float) -> void:
 	queue_redraw()
 	
@@ -60,38 +87,18 @@ func _process(_delta: float) -> void:
 			var beat = note["beat"]
 			var diff = $conductor.beat - beat
 			var end_hold = beat + note["duration"]
-			var hold_diff = abs($conductor.beat - end_hold)
+			var hold_diff = $conductor.beat - end_hold
 			if note["type"] == "hold" and note["holding"]:
-				if hold_diff >= 0.05:
+				if hold_diff >= 0.5: # my bad for tap is 0.17 so i might change this ltr
 					lane.pop_front()
-					$hit.play()
-					text_s = "PERFECT"
-					raw_s += 1.0
-					combo += 2
-				elif hold_diff >= 0.15:
-					lane.pop_front()
-					$hit.play()
-					text_s = "GOOD"
-					raw_s += 0.75
-					combo += 1
-				elif hold_diff >= 0.35:
-					lane.pop_front()
-					$hit.play()
-					text_s = "NORMAL"
-					raw_s += 0.5
-					combo = 0
-				elif hold_diff >= 0.50:
-					lane.pop_front()
-					$hit.play()
-					text_s = "BAD"
-					raw_s += 0.25
+					text_s = "MISS"
+					estrella_cursor.texture = MISS
 					combo = 0
 				else:
 					break
 			elif diff > 0.17:
 				lane.pop_front()
 				text_s = "MISS"
-				estrella_cursor.texture = ESTRELLA_CUR
 				estrella_cursor.texture = MISS
 				combo = 0
 			else:
@@ -260,23 +267,21 @@ func _handle_lane_press(lane: int) -> void:
 	var diff = abs($conductor.beat - beat)
 	
 	if note["type"] != "hold":
-		if diff <= 0.02:
+		if diff <= 0.05:
 			lane_notes.pop_front()
 			$hit.play()
 			text_s = "PERFECT"
-			estrella_cursor.texture = ESTRELLA_CUR
 			estrella_cursor.texture = PERFECT
 			raw_s += 1.0
 			combo += 2
-		elif diff <= 0.07:
+		elif diff <= 0.10:
 			lane_notes.pop_front()
 			$hit.play()
 			text_s = "GOOD"
-			estrella_cursor.texture = ESTRELLA_CUR
 			estrella_cursor.texture = GOOD
 			raw_s += 0.75
 			combo += 1
-		elif diff <= 0.12:
+		elif diff <= 0.15:
 			lane_notes.pop_front()
 			$hit.play()
 			text_s = "NORMAL"
@@ -287,13 +292,43 @@ func _handle_lane_press(lane: int) -> void:
 			lane_notes.pop_front()
 			$hit.play()
 			text_s = "BAD"
-			estrella_cursor.texture = ESTRELLA_CUR
 			estrella_cursor.texture = BAD
 			raw_s += 0.25
 			combo = 0
 	elif diff <= 0.50:
 		note["holding"] = true
 		$hit.play()
+	var end_hold = beat + note["duration"]
+	var hold_diff = $conductor.beat - end_hold
+	if note["type"] == "hold" and note["holding"]:
+		if hold_diff <= 0.05:
+			lane_notes.pop_front()
+			$hit.play()
+			text_s = "PERFECT"
+			estrella_cursor.texture = PERFECT
+			raw_s += 1.0
+			combo += 2
+		elif hold_diff <= 0.15:
+			lane_notes.pop_front()
+			$hit.play()
+			text_s = "GOOD"
+			estrella_cursor.texture = GOOD
+			raw_s += 1.0
+			combo += 2
+		elif hold_diff <= 0.35:
+			lane_notes.pop_front()
+			$hit.play()
+			text_s = "NORMAL"
+			estrella_cursor.texture = ESTRELLA_CUR
+			raw_s += 1.0
+			combo += 2
+		elif hold_diff <= 0.50:
+			lane_notes.pop_front()
+			$hit.play()
+			text_s = "BAD"
+			estrella_cursor.texture = BAD
+			raw_s += 1.0
+			combo += 2
 		
 	if total_notes > 0:
 		score = round((raw_s / total_notes) * 1000000)
