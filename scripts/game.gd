@@ -232,6 +232,10 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		for i in 6:
 			if center >= _pov_x(i, 600) and center <= _pov_x(i+1, 600):
 				_handle_lane_press(i)
+	elif event.is_action_released("hit"):
+		for i in 6:
+			if center >= _pov_x(i, 600) and center <= _pov_x(i+1, 600):
+				_handle_lane_release(i)
 	#for i in 6:
 	#	if cursor_x >= _pov_x(i, 600) and cursor_x <= _pov_x(i + 1, 600):
 	#		var beat = snappedf($conductor.beat, 0.5)
@@ -298,8 +302,18 @@ func _handle_lane_press(lane: int) -> void:
 	elif diff <= 0.50:
 		note["holding"] = true
 		$hit.play()
+		
+	if total_notes > 0:
+		score = round((raw_s / total_notes) * 1000000)
+		
+func _handle_lane_release(lane: int) -> void:
+	var lane_notes = notes[lane]
+	if lane_notes.is_empty():
+		return
+	var note = lane_notes[0]
+	var beat = note["beat"]
 	var end_hold = beat + note["duration"]
-	var hold_diff = $conductor.beat - end_hold
+	var hold_diff = abs($conductor.beat - end_hold)
 	if note["type"] == "hold" and note["holding"]:
 		if hold_diff <= 0.05:
 			lane_notes.pop_front()
@@ -308,6 +322,7 @@ func _handle_lane_press(lane: int) -> void:
 			estrella_cursor.texture = PERFECT
 			raw_s += 1.0
 			combo += 2
+			note["holding"] = false
 		elif hold_diff <= 0.15:
 			lane_notes.pop_front()
 			$hit.play()
@@ -315,6 +330,7 @@ func _handle_lane_press(lane: int) -> void:
 			estrella_cursor.texture = GOOD
 			raw_s += 1.0
 			combo += 2
+			note["holding"] = false
 		elif hold_diff <= 0.35:
 			lane_notes.pop_front()
 			$hit.play()
@@ -322,6 +338,7 @@ func _handle_lane_press(lane: int) -> void:
 			estrella_cursor.texture = ESTRELLA_CUR
 			raw_s += 1.0
 			combo += 2
+			note["holding"] = false
 		elif hold_diff <= 0.50:
 			lane_notes.pop_front()
 			$hit.play()
@@ -329,10 +346,6 @@ func _handle_lane_press(lane: int) -> void:
 			estrella_cursor.texture = BAD
 			raw_s += 1.0
 			combo += 2
-		
-	if total_notes > 0:
-		score = round((raw_s / total_notes) * 1000000)
-		
-		
+			note["holding"] = false
 
 	
