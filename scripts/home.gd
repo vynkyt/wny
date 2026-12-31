@@ -8,6 +8,7 @@ extends Node
 func _ready() -> void:
 	level_1.pressed.connect(_pressed.bind(1))
 	level_1.mouse_entered.connect(_hovered.bind(1))
+	level_1.mouse_exited.connect(_no_hover)
 	
 	estrella.pressed.connect(_pressed.bind(estrella))
 
@@ -21,17 +22,25 @@ func _pressed(level):
 			get_tree().change_scene_to_file("res://scenes/level1.tscn")
 		estrella:
 			var tween = create_tween()
-			tween.tween_property(estrella_log, "modulate:a", 0.0, 0.5)
 			estrella_log.text = "!!"
 			tween.tween_property(estrella_log, "modulate:a", 1.0, 0.5)
 			tween.tween_interval(1)
 			tween.tween_property(estrella_log, "modulate:a", 0.0, 0.5)
-			
 			await tween.finished
 			
 			var tween2 = create_tween()
 			estrella_log.text = "how did you know...?"
-			tween2.tween_property(estrella_log, "modulate:a", 1.0, 0.85)
+			tween2.tween_property(estrella_log, "modulate:a", 1.0, 0.55)
+			tween2.tween_interval(1.5)
+			tween2.tween_property(estrella_log, "modulate:a", 0.0, 0.5)
+			await tween2.finished
+			
+			var tween3 = create_tween()
+			estrella_log.text = "click on a star ♪"
+			tween3.tween_property(estrella_log, "modulate:a", 1.0, 0.55)
+			tween3.tween_interval(1.5)
+			tween3.tween_property(estrella_log, "modulate:a", 0.0, 0.5)
+			await tween3.finished
 			
 func _hovered(level):
 	match level:
@@ -40,4 +49,10 @@ func _hovered(level):
 			tween.tween_property(estrella_log, "modulate:a", 0.0, 0.5)
 			estrella_log.text = "chapter 1: ditsy"
 			tween.tween_property(estrella_log, "modulate:a", 1.0, 0.5)
+
+func _no_hover():
+		var tween = create_tween()
+		tween.tween_property(estrella_log, "modulate:a", 0.0, 0.5)
+		estrella_log.text = "click on a star ♪"
+		tween.tween_property(estrella_log, "modulate:a", 1.0, 0.5)
 			
