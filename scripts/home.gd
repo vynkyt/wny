@@ -1,17 +1,37 @@
 extends Node
 
 @onready var level_1: TextureButton = $Level1
+@onready var estrella: TextureButton = $estrella
+@onready var estrella_log: RichTextLabel = $estrella_log
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	level_1.pressed.connect(_level_pressed.bind(1))
+	level_1.pressed.connect(_pressed.bind(1))
+	level_1.mouse_entered.connect(_hovered.bind(1))
+	
+	estrella.pressed.connect(_pressed.bind(estrella))
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	pass
 	
-func _level_pressed(level):
+func _pressed(level):
+	var tween = create_tween()
 	match level:
 		1:
 			get_tree().change_scene_to_file("res://scenes/level1.tscn")
+		estrella:
+			estrella_log.text = "!!"
+			tween.tween_property(estrella_log, "modulate:a", 1.0, 0.85)
+			tween.tween_interval(1)
+			tween.tween_property(estrella_log, "modulate:a", 0.0, 0.5)
+			
+			estrella_log.text = "how did you know...?"
+			tween.tween_property(estrella_log, "modulate:a", 1.0, 0.85)
+			
+func _hovered(level):
+	match level:
+		1:
+			estrella_log.text = "chapter 1: ditsy"
+			tween.tween_property(estrella_log, "modulate:a", 1.0, 0.85)
 			

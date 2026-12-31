@@ -24,6 +24,7 @@ func _show_panels():
 	tween.tween_callback(intro_2.play)
 	tween.tween_interval(4.5)
 	tween.tween_property(intro_2, "modulate:a", 0.0, 0.5)
+	# idk why the tweens for intro2 dont work when i ald set modulation alpha = 0...
 	
 	tween.tween_callback(_go_home)
 	

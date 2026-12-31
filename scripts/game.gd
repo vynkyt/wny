@@ -13,7 +13,6 @@ var raw_s := 0.0
 var text_s := ""
 var combo := 0
 
-var recorded = [[], [], [], [], [], []]
 # old code dum to use later:
 #if hold_diff <= 0.05:
 #					lane.pop_front()
@@ -236,13 +235,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		for i in 6:
 			if center >= _pov_x(i, 600) and center <= _pov_x(i+1, 600):
 				_handle_lane_release(i)
-	#for i in 6:
-	#	if cursor_x >= _pov_x(i, 600) and cursor_x <= _pov_x(i + 1, 600):
-	#		var beat = snappedf($conductor.beat, 0.5)
-	#		recorded[i].append({"beat": beat, "type": "normal"})
-	#		print("var notes = ", recorded)
-	#		_handle_lane_press(i)
-	
+
 	#if event.is_action_pressed("1"):
 	#	_handle_lane_press(0)
 	#elif event.is_action_pressed("2"):
@@ -347,5 +340,7 @@ func _handle_lane_release(lane: int) -> void:
 			raw_s += 1.0
 			combo += 2
 			note["holding"] = false
+	if total_notes > 0:
+		score = round((raw_s / total_notes) * 1000000)
 
 	
