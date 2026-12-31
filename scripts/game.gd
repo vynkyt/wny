@@ -47,6 +47,9 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 #ok so hold notes should be in process so it can const check if it's held down
+# ok rn all hold notes will end in a bad res cuz that's the closest end n it will always reach bad before good so
+# what if i change it all to >= so it reaches perfect before bad first bc it reads from the end to addition
+# and if released sooner then miss?
 func _process(_delta: float) -> void:
 	queue_redraw()
 	
@@ -57,27 +60,27 @@ func _process(_delta: float) -> void:
 			var beat = note["beat"]
 			var diff = $conductor.beat - beat
 			var end_hold = beat + note["duration"]
-			var hold_diff = end_hold - $conductor.beat
+			var hold_diff = abs($conductor.beat - end_hold)
 			if note["type"] == "hold" and note["holding"]:
-				if hold_diff <= 0.05:
+				if hold_diff >= 0.05:
 					lane.pop_front()
 					$hit.play()
 					text_s = "PERFECT"
 					raw_s += 1.0
 					combo += 2
-				elif hold_diff <= 0.15:
+				elif hold_diff >= 0.15:
 					lane.pop_front()
 					$hit.play()
 					text_s = "GOOD"
 					raw_s += 0.75
 					combo += 1
-				elif hold_diff <= 0.35:
+				elif hold_diff >= 0.35:
 					lane.pop_front()
 					$hit.play()
 					text_s = "NORMAL"
 					raw_s += 0.5
 					combo = 0
-				elif hold_diff <= 0.50:
+				elif hold_diff >= 0.50:
 					lane.pop_front()
 					$hit.play()
 					text_s = "BAD"
@@ -88,6 +91,7 @@ func _process(_delta: float) -> void:
 			elif diff > 0.17:
 				lane.pop_front()
 				text_s = "MISS"
+				estrella_cursor.texture = MISS
 				combo = 0
 			else:
 				break
@@ -240,6 +244,11 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	#elif event.is_action_pressed("6"):
 	#	_handle_lane_press(5)
 @onready var hit: AudioStreamPlayer = $hit
+const PERFECT = preload("uid://cw8bp3p4k0aw1")
+const GOOD = preload("uid://bnsnvhcjh3dmv")
+const ESTRELLA_CUR = preload("uid://b1nr7undbxe6k")
+const BAD = preload("uid://dq5c24poiayn")
+const MISS = preload("uid://njhap2h0qs42")
 
 func _handle_lane_press(lane: int) -> void:
 	var lane_notes = notes[lane]
@@ -254,24 +263,28 @@ func _handle_lane_press(lane: int) -> void:
 			lane_notes.pop_front()
 			$hit.play()
 			text_s = "PERFECT"
+			estrella_cursor.texture = PERFECT
 			raw_s += 1.0
 			combo += 2
 		elif diff <= 0.07:
 			lane_notes.pop_front()
 			$hit.play()
 			text_s = "GOOD"
+			estrella_cursor.texture = GOOD
 			raw_s += 0.75
 			combo += 1
 		elif diff <= 0.12:
 			lane_notes.pop_front()
 			$hit.play()
 			text_s = "NORMAL"
+			estrella_cursor.texture = ESTRELLA_CUR
 			raw_s += 0.5
 			combo = 0
 		elif diff <= 0.17:
 			lane_notes.pop_front()
 			$hit.play()
 			text_s = "BAD"
+			estrella_cursor.texture = BAD
 			raw_s += 0.25
 			combo = 0
 	elif diff <= 0.50:
