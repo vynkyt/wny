@@ -4,12 +4,15 @@ extends Node
 @onready var estrella: TextureButton = $estrella
 @onready var estrella_log: RichTextLabel = $estrella_log
 @onready var glow: TextureRect = $glow
+@onready var expression: TextureRect = $expression
+const DEFAULT_EXP = preload("uid://7fv0qxm7jt77")
+const SURPRISE = preload("uid://b042omwfngt2a")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	level_1.pressed.connect(_pressed.bind(1))
-	level_1.mouse_entered.connect(_hovered.bind(1))
-	level_1.mouse_exited.connect(_no_hover)
+	#level_1.mouse_entered.connect(_hovered.bind(1))
+	#level_1.mouse_exited.connect(_no_hover)
 	
 	estrella.pressed.connect(_pressed.bind(estrella))
 
@@ -22,6 +25,7 @@ func _pressed(level):
 		1:
 			get_tree().change_scene_to_file("res://scenes/level1.tscn")
 		estrella:
+			expression.texture = SURPRISE
 			var tween = create_tween()
 			tween.tween_property(glow, "modulate:a", 1.0, 0.5)
 			
@@ -40,21 +44,22 @@ func _pressed(level):
 			tween2.tween_property(glow, "modulate:a", 0.0, 0.5)
 			await tween2.finished
 			
+			expression.texture = DEFAULT_EXP
 			var tween3 = create_tween()
 			estrella_log.text = "click on a star ♪"
 			tween3.tween_property(estrella_log, "modulate:a", 1.0, 0.55)
 			
-func _hovered(level):
-	match level:
-		1:
-			var tween = create_tween()
-			tween.tween_property(estrella_log, "modulate:a", 0.0, 0.5)
-			estrella_log.text = "chapter 1: ditsy"
-			tween.tween_property(estrella_log, "modulate:a", 1.0, 0.5)
-
-func _no_hover():
-		var tween = create_tween()
-		tween.tween_property(estrella_log, "modulate:a", 0.0, 0.5)
-		estrella_log.text = "click on a star ♪"
-		tween.tween_property(estrella_log, "modulate:a", 1.0, 0.5)
+#func _hovered(level):
+#	match level:
+#		1:
+#			var tween = create_tween()
+#			tween.tween_property(estrella_log, "modulate:a", 0.0, 0.5)
+#			estrella_log.text = "chapter 1: ditsy"
+#			tween.tween_property(estrella_log, "modulate:a", 1.0, 0.5)
+#
+#func _no_hover():
+#		var tween = create_tween()
+#		tween.tween_property(estrella_log, "modulate:a", 0.0, 0.5)
+#		estrella_log.text = "click on a star ♪"
+#		tween.tween_property(estrella_log, "modulate:a", 1.0, 0.5)
 			
