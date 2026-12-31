@@ -4,6 +4,7 @@ extends Node
 @onready var estrella: TextureButton = $estrella
 @onready var estrella_log: RichTextLabel = $estrella_log
 @onready var glow: TextureRect = $glow
+@onready var glow_pc: RichTextLabel = $glow_pc
 @onready var expression: TextureRect = $expression
 const DEFAULT_EXP = preload("uid://7fv0qxm7jt77")
 const SURPRISE = preload("uid://b042omwfngt2a")
@@ -26,8 +27,9 @@ func _pressed(level):
 			get_tree().change_scene_to_file("res://scenes/level1.tscn")
 		estrella:
 			expression.texture = SURPRISE
-			var tween = create_tween()
+			var tween = create_tween().set_parallel()
 			tween.tween_property(glow, "modulate:a", 1.0, 0.5)
+			tween.tween_property(glow_pc, "modulate:a", 1.0, 0.5)
 			
 			var tween1 = create_tween()
 			estrella_log.text = "!!"
@@ -41,13 +43,14 @@ func _pressed(level):
 			tween2.tween_property(estrella_log, "modulate:a", 1.0, 0.55)
 			tween2.tween_interval(1.5)
 			tween2.tween_property(estrella_log, "modulate:a", 0.0, 0.5)
-			tween2.tween_property(glow, "modulate:a", 0.0, 0.5)
 			await tween2.finished
 			
 			expression.texture = DEFAULT_EXP
-			var tween3 = create_tween()
+			var tween3 = create_tween().set_parallel()
 			estrella_log.text = "click on a star ♪"
 			tween3.tween_property(estrella_log, "modulate:a", 1.0, 0.55)
+			tween3.tween_property(glow, "modulate:a", 0.0, 0.5)
+			tween3.tween_property(glow_pc, "modulate:a", 0.0, 0.5)
 			
 #func _hovered(level):
 #	match level:
