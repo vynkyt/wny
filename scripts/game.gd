@@ -25,6 +25,7 @@ const DITSY_AFTER = preload("uid://bolgjm4dblhpl")
 const GIRL_BEFORE = preload("uid://bxtv3sjhcfaee")
 const GIRL_AFTER = preload("uid://4uhj4gfbtfxs")
 @onready var panel: TextureRect = $panel
+@onready var outpanel: TextureRect = $outpanel
 @onready var fadebg: TextureRect = $fadebg
 
 var notes = [
@@ -91,20 +92,20 @@ func _panel_out():
 		"res://scenes/level1.tscn":
 			var tween = create_tween()
 			tween.tween_property(fadebg, "modulate:a", 1.0, 0.8)
-			panel.texture = DITSY_AFTER
-			tween.tween_property(panel, "modulate:a", 1.0, 0.8)
+			outpanel.texture = DITSY_AFTER
+			tween.tween_property(outpanel, "modulate:a", 1.0, 0.8)
 			await tween.finished
 		"res://scenes/level2.tscn":
 			var tween = create_tween()
 			tween.tween_property(fadebg, "modulate:a", 1.0, 0.8)
-			panel.texture = HULI_AFTER
-			tween.tween_property(panel, "modulate:a", 1.0, 0.8)
+			outpanel.texture = HULI_AFTER
+			tween.tween_property(outpanel, "modulate:a", 1.0, 0.8)
 			await tween.finished
 		"res://scenes/level3.tscn":
 			var tween = create_tween()
 			tween.tween_property(fadebg, "modulate:a", 1.0, 0.8)
-			panel.texture = GIRL_AFTER
-			tween.tween_property(panel, "modulate:a", 1.0, 0.8)
+			outpanel.texture = GIRL_AFTER
+			tween.tween_property(outpanel, "modulate:a", 1.0, 0.8)
 			await tween.finished
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
