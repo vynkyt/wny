@@ -64,52 +64,48 @@ func _panel_in():
 		"res://scenes/level1.tscn":
 			var tween = create_tween()
 			panel.texture = DITSY_BEFORE
-			tween.tween_property(panel, "modulate:a", 1.0, 0.5)
-			tween.tween_interval(0.5)
-			tween.tween_property(panel, "modulate:a", 0.0, 0.5)
+			tween.tween_property(panel, "modulate:a", 1.0, 0.8)
+			tween.tween_interval(1.5)
+			tween.tween_property(panel, "modulate:a", 0.0, 0.8)
 			await tween.finished
 		"res://scenes/level2.tscn":
 			var tween = create_tween()
 			panel.texture = HULI_BEFORE
-			tween.tween_property(panel, "modulate:a", 1.0, 0.5)
-			tween.tween_interval(0.5)
-			tween.tween_property(panel, "modulate:a", 0.0, 0.5)
+			tween.tween_property(panel, "modulate:a", 1.0, 0.8)
+			tween.tween_interval(1.5)
+			tween.tween_property(panel, "modulate:a", 0.0, 0.8)
 			await tween.finished
 		"res://scenes/level3.tscn":
 			var tween = create_tween()
 			panel.texture = GIRL_BEFORE
-			tween.tween_property(panel, "modulate:a", 1.0, 0.5)
-			tween.tween_interval(0.5)
-			tween.tween_property(panel, "modulate:a", 0.0, 0.5)
+			tween.tween_property(panel, "modulate:a", 1.0, 0.8)
+			tween.tween_interval(1.5)
+			tween.tween_property(panel, "modulate:a", 0.0, 0.8)
 			await tween.finished
 	var tweenbg = create_tween()
-	tweenbg.tween_property(fadebg, "modulate:a", 0.0, 0.5)
+	tweenbg.tween_property(fadebg, "modulate:a", 0.0, 0.8)
 	level_start = true
 
 func _panel_out():
 	match scene_file_path:
 		"res://scenes/level1.tscn":
 			var tween = create_tween()
+			tween.tween_property(fadebg, "modulate:a", 1.0, 0.8)
 			panel.texture = DITSY_AFTER
-			tween.tween_property(panel, "modulate:a", 1.0, 0.5)
-			tween.tween_interval(1)
-			tween.tween_property(panel, "modulate:a", 0.0, 0.5)
+			tween.tween_property(panel, "modulate:a", 1.0, 0.8)
 			await tween.finished
 		"res://scenes/level2.tscn":
 			var tween = create_tween()
+			tween.tween_property(fadebg, "modulate:a", 1.0, 0.8)
 			panel.texture = HULI_AFTER
-			tween.tween_property(panel, "modulate:a", 1.0, 0.5)
-			tween.tween_interval(1)
-			tween.tween_property(panel, "modulate:a", 0.0, 0.5)
+			tween.tween_property(panel, "modulate:a", 1.0, 0.8)
 			await tween.finished
 		"res://scenes/level3.tscn":
 			var tween = create_tween()
+			tween.tween_property(fadebg, "modulate:a", 1.0, 0.8)
 			panel.texture = GIRL_AFTER
-			tween.tween_property(panel, "modulate:a", 1.0, 0.5)
-			tween.tween_interval(1)
-			tween.tween_property(panel, "modulate:a", 0.0, 0.5)
+			tween.tween_property(panel, "modulate:a", 1.0, 0.8)
 			await tween.finished
-
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 #ok so hold notes should be in process so it can const check if it's held down
