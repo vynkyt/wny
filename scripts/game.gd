@@ -13,7 +13,9 @@ var raw_s := 0.0
 var text_s := ""
 var combo := 0
 
+var level_start := false
 var level_done := false
+var last_beat := 0.0
 
 # art panels for intro n outro
 const HULI_BEFORE = preload("uid://s08liepodvv4")
@@ -23,6 +25,7 @@ const DITSY_AFTER = preload("uid://bolgjm4dblhpl")
 const GIRL_BEFORE = preload("uid://bxtv3sjhcfaee")
 const GIRL_AFTER = preload("uid://4uhj4gfbtfxs")
 @onready var panel: TextureRect = $panel
+@onready var fadebg: TextureRect = $fadebg
 
 var notes = [
 	[],
@@ -40,12 +43,14 @@ func _ready() -> void:
 	vw = screen_size.x
 	vh = screen_size.y
 	
-	_panel_in()
-	_load_chart()
+	await _panel_in()
+	if level_start:
+		$conductor.play()
+		_load_chart()
 		
 func _lanes_empty():
 	for lane in notes:
-		if not lane.is_empty:
+		if not lane.is_empty():
 			return false
 	return true
 	
@@ -77,6 +82,9 @@ func _panel_in():
 			tween.tween_interval(0.5)
 			tween.tween_property(panel, "modulate:a", 0.0, 0.5)
 			await tween.finished
+	var tweenbg = create_tween()
+	tweenbg.tween_property(fadebg, "modulate:a", 0.0, 0.5)
+	level_start = true
 
 func _panel_out():
 	match scene_file_path:
@@ -84,21 +92,21 @@ func _panel_out():
 			var tween = create_tween()
 			panel.texture = DITSY_AFTER
 			tween.tween_property(panel, "modulate:a", 1.0, 0.5)
-			tween.tween_interval(0.5)
+			tween.tween_interval(1)
 			tween.tween_property(panel, "modulate:a", 0.0, 0.5)
 			await tween.finished
 		"res://scenes/level2.tscn":
 			var tween = create_tween()
 			panel.texture = HULI_AFTER
 			tween.tween_property(panel, "modulate:a", 1.0, 0.5)
-			tween.tween_interval(0.5)
+			tween.tween_interval(1)
 			tween.tween_property(panel, "modulate:a", 0.0, 0.5)
 			await tween.finished
 		"res://scenes/level3.tscn":
 			var tween = create_tween()
 			panel.texture = GIRL_AFTER
 			tween.tween_property(panel, "modulate:a", 1.0, 0.5)
-			tween.tween_interval(0.5)
+			tween.tween_interval(1)
 			tween.tween_property(panel, "modulate:a", 0.0, 0.5)
 			await tween.finished
 
@@ -138,7 +146,7 @@ func _process(_delta: float) -> void:
 				break
 	_cursor_move()
 	
-	if _lanes_empty() and not $conductor.playing:
+	if level_start and _lanes_empty() and $conductor.beat >= last_beat:
 		level_done = true
 		_panel_out()
 		
@@ -164,6 +172,9 @@ func _load_chart():
 	for note in data:
 		var lane = int(note["midi"]) % 6
 		var type : String = note.get("type", "normal")
+		var note_end = float(note["time"] + note["duration"])
+		if note_end > last_beat:
+			last_beat = note_end
 	
 		notes[lane].append({
 		"beat": note["time"],
