@@ -40,16 +40,7 @@ func _ready() -> void:
 	vw = screen_size.x
 	vh = screen_size.y
 	
-	# there's probably a better way to check which lvl it is w/o duping scenes and checking path but.
-	if scene_file_path == "res://scenes/level1.tscn":
-		_panel_in(1)
-	elif scene_file_path == "res://scenes/level2.tscn":
-		_panel_in(2)
-	elif scene_file_path == "res://scenes/level3.tscn":
-		_panel_in(3)
-	elif scene_file_path == "res://scenes/level4.tscn":
-		_panel_in(4)
-		
+	_panel_in()
 	_load_chart()
 		
 func _lanes_empty():
@@ -61,23 +52,57 @@ func _lanes_empty():
 # now i need to make sure the panel finishes tweening out before the music can start? but it's autoplay aa
 # wait but if i check root path in ready bc i hv separate scenes then i dont need panel in to switch textures cuz theyre diff scenes?
 # idk guess its redundant but I CAN FIX IT later
-func _panel_in(level):
-	match level:
-		1:
+# there's probably a better way to check which lvl it is w/o duping scenes and checking path but.
+	
+func _panel_in():
+	match scene_file_path:
+		"res://scenes/level1.tscn":
 			var tween = create_tween()
 			panel.texture = DITSY_BEFORE
 			tween.tween_property(panel, "modulate:a", 1.0, 0.5)
 			tween.tween_interval(0.5)
 			tween.tween_property(panel, "modulate:a", 0.0, 0.5)
-		2:
+			await tween.finished
+		"res://scenes/level2.tscn":
 			var tween = create_tween()
 			panel.texture = HULI_BEFORE
 			tween.tween_property(panel, "modulate:a", 1.0, 0.5)
-		3:
+			tween.tween_interval(0.5)
+			tween.tween_property(panel, "modulate:a", 0.0, 0.5)
+			await tween.finished
+		"res://scenes/level3.tscn":
 			var tween = create_tween()
 			panel.texture = GIRL_BEFORE
 			tween.tween_property(panel, "modulate:a", 1.0, 0.5)
+			tween.tween_interval(0.5)
+			tween.tween_property(panel, "modulate:a", 0.0, 0.5)
+			await tween.finished
 
+func _panel_out():
+	match scene_file_path:
+		"res://scenes/level1.tscn":
+			var tween = create_tween()
+			panel.texture = DITSY_AFTER
+			tween.tween_property(panel, "modulate:a", 1.0, 0.5)
+			tween.tween_interval(0.5)
+			tween.tween_property(panel, "modulate:a", 0.0, 0.5)
+			await tween.finished
+		"res://scenes/level2.tscn":
+			var tween = create_tween()
+			panel.texture = HULI_AFTER
+			tween.tween_property(panel, "modulate:a", 1.0, 0.5)
+			tween.tween_interval(0.5)
+			tween.tween_property(panel, "modulate:a", 0.0, 0.5)
+			await tween.finished
+		"res://scenes/level3.tscn":
+			var tween = create_tween()
+			panel.texture = GIRL_AFTER
+			tween.tween_property(panel, "modulate:a", 1.0, 0.5)
+			tween.tween_interval(0.5)
+			tween.tween_property(panel, "modulate:a", 0.0, 0.5)
+			await tween.finished
+
+	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 #ok so hold notes should be in process so it can const check if it's held down
 # ok rn all hold notes will end in a bad res cuz that's the closest end n it will always reach bad before good so
@@ -115,6 +140,8 @@ func _process(_delta: float) -> void:
 	
 	if _lanes_empty() and not $conductor.playing:
 		level_done = true
+		_panel_out()
+		
 
 func _exit_tree() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
