@@ -13,43 +13,16 @@ var raw_s := 0.0
 var text_s := ""
 var combo := 0
 
-# old code dum to use later:
-#if hold_diff <= 0.05:
-#					lane.pop_front()
-#					$hit.play()
-#					text_s = "PERFECT"
-#					raw_s += 1.0
-#					combo += 2
-#				elif hold_diff <= 0.15:
-#					lane.pop_front()
-#					$hit.play()
-#					text_s = "GOOD"
-#					raw_s += 0.75
-#					combo += 1
-#				elif hold_diff <= 0.35:
-#					lane.pop_front()
-#					$hit.play()
-#					text_s = "NORMAL"
-#					raw_s += 0.5
-#					combo = 0
-#				elif hold_diff <= 0.50:
-#					lane.pop_front()
-#					$hit.play()
-#					text_s = "BAD"
-#					raw_s += 0.25
-#					combo = 0
-					
-#var notes = [
-#	[{"beat": 2, "type": "normal"}, {"beat": 7, "type": "normal"},
-#	{"beat": 16, "type": "normal"}, {"beat": 17, "type": "normal"}
-#	],
-#	[{"beat": 3, "type": "normal"}, {"beat": 8, "type": "normal"},
-#	{"beat": 20, "type": "normal"}, {"beat": 21, "type": "normal"}],
-#	[{"beat": 4, "type": "normal"}, {"beat": 9, "type": "normal"}],
-#	[{"beat": 5, "type": "normal"}, {"beat": 10, "type": "normal"}],
-#	[],
-#	[]
-#]
+var level_done := false
+
+# art panels for intro n outro
+const HULI_BEFORE = preload("uid://s08liepodvv4")
+const HULI_AFTER = preload("uid://camc58g8brcuw")
+const DITSY_BEFORE = preload("uid://dbhmai08hxgq6")
+const DITSY_AFTER = preload("uid://bolgjm4dblhpl")
+const GIRL_BEFORE = preload("uid://bxtv3sjhcfaee")
+const GIRL_AFTER = preload("uid://4uhj4gfbtfxs")
+@onready var panel: TextureRect = $panel
 
 var notes = [
 	[],
@@ -67,7 +40,43 @@ func _ready() -> void:
 	vw = screen_size.x
 	vh = screen_size.y
 	
+	# there's probably a better way to check which lvl it is w/o duping scenes and checking path but.
+	if scene_file_path == "res://scenes/level1.tscn":
+		_panel_in(1)
+	elif scene_file_path == "res://scenes/level2.tscn":
+		_panel_in(2)
+	elif scene_file_path == "res://scenes/level3.tscn":
+		_panel_in(3)
+	elif scene_file_path == "res://scenes/level4.tscn":
+		_panel_in(4)
+		
 	_load_chart()
+		
+func _lanes_empty():
+	for lane in notes:
+		if not lane.is_empty:
+			return false
+	return true
+	
+# now i need to make sure the panel finishes tweening out before the music can start? but it's autoplay aa
+# wait but if i check root path in ready bc i hv separate scenes then i dont need panel in to switch textures cuz theyre diff scenes?
+# idk guess its redundant but I CAN FIX IT later
+func _panel_in(level):
+	match level:
+		1:
+			var tween = create_tween()
+			panel.texture = DITSY_BEFORE
+			tween.tween_property(panel, "modulate:a", 1.0, 0.5)
+			tween.tween_interval(0.5)
+			tween.tween_property(panel, "modulate:a", 0.0, 0.5)
+		2:
+			var tween = create_tween()
+			panel.texture = HULI_BEFORE
+			tween.tween_property(panel, "modulate:a", 1.0, 0.5)
+		3:
+			var tween = create_tween()
+			panel.texture = GIRL_BEFORE
+			tween.tween_property(panel, "modulate:a", 1.0, 0.5)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 #ok so hold notes should be in process so it can const check if it's held down
@@ -103,6 +112,9 @@ func _process(_delta: float) -> void:
 			else:
 				break
 	_cursor_move()
+	
+	if _lanes_empty() and not $conductor.playing:
+		level_done = true
 
 func _exit_tree() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE

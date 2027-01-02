@@ -6,6 +6,8 @@
 [ext_resource type="AudioStream" uid="uid://dj2j6n06px2pr" path="res://assets/audio/osu-hit-sound.mp3" id="4_ru4tf"]
 [ext_resource type="Texture2D" uid="uid://b8s1cuo2vspxa" path="res://assets/bg/defaultbg.jpg" id="5_6sh32"]
 [ext_resource type="Texture2D" uid="uid://b1nr7undbxe6k" path="res://assets/art/estrella_cur.png" id="6_6sh32"]
+[ext_resource type="Texture2D" uid="uid://dbhmai08hxgq6" path="res://assets/art/panels/ditsy_before.jpeg" id="7_bbk5w"]
+[ext_resource type="Script" uid="uid://bwgwfpqornfdc" path="res://scripts/enter.gd" id="8_conm7"]
 
 [node name="Node2D" type="Node2D" unique_id=1496182369]
 script = ExtResource("1_m7ahb")
@@ -44,3 +46,14 @@ grow_vertical = 2
 texture = ExtResource("6_6sh32")
 expand_mode = 1
 stretch_mode = 4
+
+[node name="panel" type="TextureRect" parent="." unique_id=968378576]
+modulate = Color(1, 1, 1, 0)
+offset_left = 329.0
+offset_top = 51.0
+offset_right = 943.4
+offset_bottom = 665.4
+texture = ExtResource("7_bbk5w")
+expand_mode = 1
+stretch_mode = 4
+script = ExtResource("8_conm7")
